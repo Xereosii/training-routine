@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trening mechaniki jak pro – Rocket League</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --panel2: #1c2330; --line: #2a3342;
+    --text: #e6edf3; --muted: #8b98a9; --accent: #3fa9ff; --accent2: #ff8a3d;
+    --good: #3fd17a; --bad: #ff5c6c;
+    --c1: #3fa9ff; --c2: #ff8a3d; --c3: #b07cff; --c4: #ff5ca8; --c5: #3fd17a; --c6: #8b98a9;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 64px 0 40px; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at top left, rgba(63,169,255,.15), transparent 60%), radial-gradient(ellipse at top right, rgba(255,138,61,.12), transparent 55%); }
+  .tag { display: inline-block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(63,169,255,.4); padding: 4px 10px; border-radius: 999px; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; margin: 16px 0 12px; }
+  h1 span { color: var(--accent2); }
+  .lead { color: var(--muted); font-size: 18px; max-width: 680px; margin: 0; }
+  section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 26px; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+
+  /* Controls */
+  .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .controls label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+  .controls output { color: var(--text); font-weight: 700; font-size: 22px; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .seg { display: flex; gap: 8px; }
+  .seg button { flex: 1; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 16px; cursor: pointer; }
+  .seg button.on { background: var(--accent); border-color: var(--accent); color: #04121f; font-weight: 700; }
+  .total { font-size: 14px; color: var(--muted); }
+  .total b { color: var(--text); }
+
+  /* Split bar */
+  .bar { display: flex; height: 18px; border-radius: 999px; overflow: hidden; margin: 8px 0 24px; }
+  .bar div { height: 100%; }
+
+  /* Blocks */
+  .blocks { display: grid; gap: 14px; }
+  .block { display: grid; grid-template-columns: 76px 1fr auto; gap: 16px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 12px; padding: 16px 18px; }
+  .pct { white-space: nowrap; font-size: 24px; font-weight: 800; color: var(--c); }
+  .block h3 { margin: 0 0 4px; font-size: 18px; }
+  .block p { margin: 0; color: var(--muted); font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip { font-size: 13px; background: var(--panel2); border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px; }
+  .mins { text-align: right; white-space: nowrap; }
+  .mins b { display: block; font-size: 22px; }
+  .mins span { font-size: 12px; color: var(--muted); }
+
+  /* Session order */
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 10px; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+  ol.steps li::before { content: counter(s); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--c, var(--accent)); color: #04121f; font-weight: 800; }
+  ol.steps li small { display: block; color: var(--muted); }
+  ol.steps .t { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* Pri/Depri */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .two h3 { margin: 0 0 12px; font-size: 18px; }
+  .two ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .two li { padding-left: 26px; position: relative; font-size: 15px; }
+  .two li b { color: var(--text); }
+  .two li span { color: var(--muted); }
+  .yes li::before { content: "✓"; position: absolute; left: 0; color: var(--good); font-weight: 800; }
+  .no li::before { content: "✕"; position: absolute; left: 0; color: var(--bad); font-weight: 800; }
+  .yes { border-top: 3px solid var(--good); }
+  .no { border-top: 3px solid var(--bad); }
+
+  /* Tracker */
+  .week { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .day { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .day h4 { margin: 0 0 10px; display: flex; justify-content: space-between; }
+  .day h4 .done { font-size: 12px; color: var(--good); font-weight: 600; }
+  .day label { display: flex; gap: 8px; align-items: center; font-size: 14px; padding: 3px 0; cursor: pointer; }
+  .day input { accent-color: var(--good); width: 16px; height: 16px; }
+  .reset { margin-top: 16px; background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  .reset:hover { color: var(--text); }
+
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .rules h3 { margin: 0 0 6px; font-size: 17px; }
+  .rules p { margin: 0; color: var(--muted); font-size: 15px; }
+  .warn { border-color: rgba(255,138,61,.5); background: rgba(255,138,61,.06); }
+
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 640px) {
+    .two { grid-template-columns: 1fr; }
+    .block { grid-template-columns: 1fr auto; }
+    .block .pct { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="tag">Rocket League · plan treningowy</span>
+    <h1>Mechanika jak u <span>pro</span>, nie jak u freestylera</h1>
+    <p class="lead">Plan dla osób, które mają pracę, szkołę i inne obowiązki: 3–4 dni w tygodniu, 1–2 godziny na sesję. Celem są mechaniki, które wygrywają mecze w rankedach, a nie takie, które ładnie wyglądają w klipie z nieskończonym boostem.</p>
+  </div>
+</header>
+
+<section id="plan">
+  <div class="wrap">
+    <h2>Twój tydzień</h2>
+    <p class="sub">Ustaw, ile masz czasu. Minuty przeliczą się same.</p>
+
+    <div class="controls">
+      <div class="card">
+        <label>Dni treningowe w tygodniu</label>
+        <div class="seg" id="days">
+          <button data-v="3">3</button>
+          <button data-v="4">4</button>
+        </div>
+      </div>
+      <div class="card">
+        <label>Czas treningu na sesję (bez rankedów): <output id="minOut">90</output> min</label>
+        <input type="range" id="mins" min="45" max="120" step="15" value="90">
+        <div class="total" id="weekTotal"></div>
+      </div>
+    </div>
+
+    <div class="bar" id="bar"></div>
+    <div class="blocks" id="blocks"></div>
+  </div>
+</section>
+
+<section id="session">
+  <div class="wrap">
+    <h2>Kolejność jednej sesji</h2>
+    <p class="sub">Kolejność ma znaczenie. Jeśli zabraknie czasu na pop resety, nic się nie stanie. Gorzej, jeśli robisz same pop resety, a puszczasz proste obrony i przegrywasz kickoffy.</p>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section id="priorities">
+  <div class="wrap">
+    <h2>Co jest ważne, a co może poczekać</h2>
+    <p class="sub">Pro nie są równi we wszystkim. Każdy ma kilka mechanik rozwiniętych dużo mocniej niż resztę, jak sportowiec, a nie kulturysta.</p>
+    <div class="two">
+      <div class="card yes">
+        <h3>Priorytet</h3>
+        <ul>
+          <li><b>Szybkość</b> <span>– szybkie aeriale, wave dash, recoveries, air roll. Najwyższy priorytet. 9 na 10 graczy jest za wolnych, a nie za szybkich.</span></li>
+          <li><b>Kontrola auta w powietrzu</b> <span>– air roll lewo/prawo, pełny ruch w 3D, idealny pierwszy kontakt. Tego nie da się mieć za dużo.</span></li>
+          <li><b>Proste, skuteczne flicki</b> <span>– 45°, diagonal speed flip flick. Strzelają więcej goli niż efektowne flicki.</span></li>
+          <li><b>Pojedyncze resety</b> <span>– jeden reset z air dribble albo pop nad jednym przeciwnikiem i bump drugiego. To 90% tego, czego potrzebujesz.</span></li>
+          <li><b>Realistyczne air dribble</b> <span>– przez całe boisko, z głębi swojej połowy, łapanie piłki w powietrzu lub po odbiciu.</span></li>
+          <li><b>Gra w powietrzu</b> <span>– jeśli grasz 2v2/3v3, celuj w to, żeby powietrze było twoją mocną stroną.</span></li>
+        </ul>
+      </div>
+      <div class="card no">
+        <h3>Na później</h3>
+        <ul>
+          <li><b>Dribble 360 na ziemi</b> <span>– 5 sekund kręcenia się z piłką, gdy nikt nie atakuje, nie zdarza się w 2v2/3v3 na wysokim poziomie.</span></li>
+          <li><b>Breezi / musty flick</b> <span>– fajne, ale to głównie mechaniki z 1v1 i freestyle'u.</span></li>
+          <li><b>Kilka resetów z rzędu, stalle, heli resety</b> <span>– wygląd freestylera, niepotrzebny do wejścia na wysokie rangi.</span></li>
+          <li><b>Air dribble tuż pod bramką przeciwnika</b> <span>– blokuje je zwykły skok obrońcy, a ćwiczenie ich uczy wymuszania akcji wtedy, gdy nie powinieneś.</span></li>
+          <li><b>Freestyle na nieskończonym boostcie</b> <span>– w meczu nie masz takich warunków.</span></li>
+          <li><b>Utarte setupy „ze ściany do air dribble”</b> <span>– jeśli już je umiesz, przejdź na realistyczne setupy.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tracker">
+  <div class="wrap">
+    <h2>Odhaczaj tydzień</h2>
+    <p class="sub">Postęp zapisuje się w tej przeglądarce.</p>
+    <div class="week" id="week"></div>
+    <button class="reset" id="reset">Wyczyść tydzień</button>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <h2>Zasady</h2>
+    <p class="sub">Krótko o tym, jak trenować, żeby to miało sens.</p>
+    <div class="rules">
+      <div class="card">
+        <h3>Odpowiedni poziom trudności</h3>
+        <p>Paczka ma być wyzwaniem: nie da się jej robić na autopilocie, ale też nie trafiasz raz na sto. Dobierz paczki do swojej rangi.</p>
+      </div>
+      <div class="card">
+        <h3>Ranked na koniec, z głową</h3>
+        <p>Nie wciskaj na siłę tego, co ćwiczyłeś. Reaguj na to, co dzieje się w meczu, i używaj mechaniki tylko wtedy, gdy rozwiązuje problem.</p>
+      </div>
+      <div class="card">
+        <h3>Regularność zamiast kolekcji</h3>
+        <p>Lepiej pewnie robić kilka mechanik, które ze sobą współgrają, niż znać 200 i pewnie robić 3. Szybkie aeriale, air roll i dobre strzały robią większe wrażenie niż musty bez pewnego speed flipa na kickoffie.</p>
+      </div>
+      <div class="card warn">
+        <h3>Uwaga dla początkujących</h3>
+        <p>Ten nierówny podział jest dla graczy z większym stażem. Na początku trenuj równo, głównie podstawy. Dopiero gdy zobaczysz, co łapiesz szybciej, a co wolniej, zacznij dokładać czasu na słabe strony, jak na siłowni.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Przykładowy plan na poziomie Grand Champ 3, z celem SSL. Dopasuj paczki treningowe do swojej rangi.</div>
+</footer>
+
+<script>
+const BLOCKS = [
+  { id: "speed", pct: 25, c: "var(--c1)", name: "Szybkość i recoveries",
+    desc: "Free play i głównie mapy z workshopu. Zawsze na początek sesji, to rozgrzewka.",
+    items: ["Szybkie aeriale", "Wave dash", "Recoveries", "Air roll", "Speed flip"] },
+  { id: "touch", pct: 25, c: "var(--c2)", name: "Pierwszy kontakt z piłką i strzały",
+    desc: "Kontrolowany pierwszy kontakt i mocne, celne strzały.",
+    items: ["Łapanie piłki w powietrzu", "Kontrola air rolla", "Wall stops", "Strzały z air rollem"] },
+  { id: "fund", pct: 20, c: "var(--c5)", name: "Podstawy",
+    desc: "Nawet na wysokim poziomie co piąta minuta idzie na podstawy.",
+    items: ["Odbijanie piłki w free play na szybkość", "Czytanie piłki ze ściany", "Szybkie dribble", "Flicki 45° / diagonal"] },
+  { id: "adv", pct: 20, c: "var(--c3)", name: "Zaawansowane: twoja specjalność",
+    desc: "Wybierz jedną. Dla 2v2/3v3 polecana gra w powietrzu, tylko realistyczne sytuacje z meczu.",
+    items: ["Realistyczne air dribble", "Air dribble przez całe boisko", "Air dribble z ziemi", "Łapanie w powietrzu → air dribble"] },
+  { id: "stretch", pct: 10, c: "var(--c4)", name: "Mechanika na granicy możliwości",
+    desc: "Jedna mechanika z twojej specjalności, która jest dla ciebie trudna, a jednocześnie przydatna w meczach.",
+    items: ["Pop reset"] },
+];
+const FUN = { id: "fun", pct: 5, c: "var(--c6)", name: "Dla zabawy (opcjonalnie)",
+  desc: "Tylko jeśli zostanie czas. Efektowne flicki i nietypowe mechaniki.",
+  items: ["Musty", "Breezi", "Efektowne flicki"] };
+
+// Kolejność w sesji: od rozgrzewki do ranked
+const ORDER = ["speed", "touch", "fund", "adv", "stretch"];
+const DAY_NAMES = ["Dzień 1", "Dzień 2", "Dzień 3", "Dzień 4"];
+const STORE = "rl-routine-v1";
+
+let state = JSON.parse(localStorage.getItem(STORE) || "null") || { days: 3, mins: 90, done: {} };
+const save = () => localStorage.setItem(STORE, JSON.stringify(state));
+const round5 = m => Math.max(5, Math.round(m / 5) * 5);
+const byId = id => BLOCKS.find(b => b.id === id);
+
+function render() {
+  const { days, mins } = state;
+  document.querySelectorAll("#days button").forEach(b => b.classList.toggle("on", +b.dataset.v === days));
+  document.getElementById("mins").value = mins;
+  document.getElementById("minOut").textContent = mins;
+  const weekMin = days * mins;
+  document.getElementById("weekTotal").innerHTML =
+    `W tygodniu: <b>${Math.floor(weekMin / 60)} h ${weekMin % 60 ? weekMin % 60 + " min" : ""}</b> treningu + ranked`;
+
+  document.getElementById("bar").innerHTML =
+    BLOCKS.map(b => `<div style="width:${b.pct}%;background:${b.c}" title="${b.name} ${b.pct}%"></div>`).join("");
+
+  document.getElementById("blocks").innerHTML = [...BLOCKS, FUN].map(b => {
+    const isFun = b.id === "fun";
+    const per = isFun ? "0–" + round5(mins * b.pct / 100) : round5(mins * b.pct / 100);
+    const week = isFun ? "jeśli zostanie czas" : `${round5(weekMin * b.pct / 100)} min / tydzień`;
+    return `<div class="block" style="--c:${b.c}">
+      <div class="pct">${isFun ? "0–5" : b.pct}%</div>
+      <div><h3>${b.name}</h3><p>${b.desc}</p>
+        <div class="chips">${b.items.map(i => `<span class="chip">${i}</span>`).join("")}</div></div>
+      <div class="mins"><b>${per} min</b><span>na sesję<br>${week}</span></div>
+    </div>`;
+  }).join("");
+
+  let t = 0;
+  const fmt = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
+  const steps = ORDER.map(id => {
+    const b = byId(id), d = round5(mins * b.pct / 100);
+    const row = `<li style="--c:${b.c}"><div>${b.name}<small>${b.items.slice(0, 3).join(" · ")}</small></div><span class="t">${fmt(t)}–${fmt(t + d)}</span></li>`;
+    t += d; return row;
+  });
+  steps.push(`<li style="--c:var(--c6)"><div>Dla zabawy (opcjonalnie)<small>Tylko jeśli zostanie czas</small></div><span class="t">+0–${round5(mins * .05)}</span></li>`);
+  steps.push(`<li style="--c:var(--accent2)"><div>Ranked z intencją<small>Jeśli czujesz się dobrze. Skupienie, reagowanie na to, co widzisz w meczu, bez wymuszania mechanik.</small></div><span class="t">potem</span></li>`);
+  document.getElementById("steps").innerHTML = steps.join("");
+
+  const tasks = [...ORDER.map(byId), { id: "ranked", name: "Ranked z intencją" }];
+  document.getElementById("week").innerHTML = DAY_NAMES.slice(0, days).map((dn, di) => {
+    const doneCount = tasks.filter(tk => state.done[`${di}-${tk.id}`]).length;
+    return `<div class="day"><h4>${dn}${doneCount === tasks.length ? '<span class="done">✓ zrobione</span>' : ""}</h4>
+      ${tasks.map(tk => `<label><input type="checkbox" data-k="${di}-${tk.id}" ${state.done[`${di}-${tk.id}`] ? "checked" : ""}> ${tk.name}</label>`).join("")}
+    </div>`;
+  }).join("");
+}
+
+document.getElementById("days").addEventListener("click", e => {
+  if (e.target.dataset.v) { state.days = +e.target.dataset.v; save(); render(); }
+});
+document.getElementById("mins").addEventListener("input", e => { state.mins = +e.target.value; save(); render(); });
+document.getElementById("week").addEventListener("change", e => {
+  const k = e.target.dataset.k; if (!k) return;
+  if (e.target.checked) state.done[k] = true; else delete state.done[k];
+  save(); render();
+});
+document.getElementById("reset").addEventListener("click", () => { state.done = {}; save(); render(); });
+
+render();
+</script>
+</body>
+</html>
