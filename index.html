@@ -131,7 +131,6 @@
   <h1>Rocket League Training Routine</h1>
   <p class="lead">Mechanics of a pro, not a freestyler. A weekly plan built for people with a job, school and a life: 3–4 days a week, an hour or two per session. Set your schedule below and get your minutes for every block.</p>
 
-  <!-- Set YOUTUBE_ID in the script at the bottom to embed the video. -->
   <div class="video" id="video">
     <div class="ph">
       <div class="play"><svg viewBox="0 0 24 24"><path d="M5 3.5v17l15-8.5z"/></svg></div>
@@ -140,13 +139,11 @@
   </div>
 
   <div class="ctas">
-    <!-- TODO: replace href with the Discord invite link -->
-    <a class="cta discord" href="#" target="_blank" rel="noopener">
+    <a class="cta discord" href="https://discord.gg/gcb-free-729975157011251241" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.7 19.7 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4-2 1 1.3 2a19.6 19.6 0 0 0 6-3c.5-5.1-.8-9.5-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
       <span><b>Get the Pack Codes in the Discord</b><small>Free · 110K+ members · every pack from this routine</small></span>
     </a>
-    <!-- TODO: replace href with the coaching application form link -->
-    <a class="cta coach" href="#" target="_blank" rel="noopener">
+    <a class="cta coach" href="https://vip-experience.vercel.app/vip?utm_source=website&amp;utm_medium=tier=list-site&amp;utm_campaign=vip&amp;utm_content=training-routine-website" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.8 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg>
       <span><b>Get 1-1 Coaching With Me and Pros</b><small>Plat–Champ: rank up in 6 weeks or we coach you free</small></span>
     </a>
@@ -237,7 +234,7 @@
   <h2>Follow Along With Me</h2>
   <p>This is the exact routine I'm running at Grand Champ 3 to push for SSL. Every pack code is in the free Rocket League Academy Discord.</p>
   <div class="ctas">
-    <a class="cta discord" href="#" target="_blank" rel="noopener">
+    <a class="cta discord" href="https://discord.gg/gcb-free-729975157011251241" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.7 19.7 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4-2 1 1.3 2a19.6 19.6 0 0 0 6-3c.5-5.1-.8-9.5-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
       <span><b>Join the Rocket League Academy Discord</b><small>Free · training packs &amp; workshop maps</small></span>
     </a>
@@ -247,7 +244,7 @@
 <footer>Example routine at Grand Champ 3 aiming for SSL. Tailor the packs to your own rank and skill level.</footer>
 
 <script>
-const YOUTUBE_ID = ""; // e.g. "dQw4w9WgXcQ"
+const YOUTUBE_ID = "VkTp1yCHQ7I";
 
 const BLOCKS = [
   { id: "speed", pct: 25, c: "#2f8fff", name: "Speed & Recoveries", diff: 3,
@@ -357,6 +354,16 @@ document.getElementById("week").addEventListener("change", e => {
 document.getElementById("reset").addEventListener("click", () => { state.done = {}; save(); render(); });
 
 const video = document.getElementById("video");
+if (YOUTUBE_ID) {
+  const thumb = q => `https://i.ytimg.com/vi/${YOUTUBE_ID}/${q}.jpg`;
+  const setBg = url => video.style.background = `center / cover no-repeat url(${url}), #0a1424`;
+  const img = new Image();
+  // YouTube serves a 120px grey placeholder when there is no maxres thumbnail
+  img.onload = () => setBg(img.naturalWidth > 120 ? img.src : thumb("hqdefault"));
+  img.onerror = () => setBg(thumb("hqdefault"));
+  img.src = thumb("maxresdefault");
+  video.querySelector(".cap").remove();
+}
 video.querySelector(".ph").addEventListener("click", () => {
   if (!YOUTUBE_ID) return;
   video.innerHTML = `<iframe src="https://www.youtube.com/embed/${YOUTUBE_ID}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
