@@ -44,8 +44,6 @@
   .cta small { display: block; font-size: 15px; opacity: .85; }
   .cta svg { width: 28px; height: 28px; flex: none; }
   .cta.discord { background: var(--discord); color: #fff; box-shadow: 0 10px 40px rgba(88,101,242,.45); }
-  .cta.coach { background: var(--yellow); color: #0a0f1a; box-shadow: 0 10px 40px rgba(255,241,0,.35); }
-  .cta.coach .apply { display: inline-block; margin-top: 4px; font-size: 14px; font-weight: 800; opacity: 1; background: #0a0f1a; color: var(--yellow); padding: 2px 12px; border-radius: 999px; }
 
   /* ---------- Layout ---------- */
   main { max-width: 1400px; margin: 0 auto; padding: 56px 40px 20px; border-top: 1px solid var(--line); }
@@ -75,7 +73,7 @@
   ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: s; }
   ol.steps li { counter-increment: s; display: grid; grid-template-columns: 48px 1fr auto; gap: 18px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 22px; }
   ol.steps li::before { content: counter(s); width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 24px; background: var(--c, var(--blue)); color: #070d18; }
-  ol.steps a { font-size: 19px; font-weight: 700; text-decoration: none; }
+  ol.steps a, ol.steps .nm { font-size: 19px; font-weight: 700; text-decoration: none; }
   ol.steps a:hover { color: var(--chip-text); }
   ol.steps small { display: block; color: var(--muted); font-size: 15px; }
   ol.steps .t { text-align: right; white-space: nowrap; }
@@ -104,13 +102,9 @@
   .list { display: grid; gap: 12px; }
   .item { background: #050b15; border: 1px solid var(--line); border-radius: 14px; }
   .item > .head { display: flex; align-items: center; gap: 16px; padding: 18px 20px; font-size: 19px; font-weight: 700; min-height: 62px; }
-  button.head { width: 100%; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; }
-  button.head::before { content: ""; border-left: 11px solid var(--blue); border-top: 7px solid transparent; border-bottom: 7px solid transparent; transition: transform .15s; flex: none; }
-  .item.open button.head::before { transform: rotate(90deg); }
-  .item .embed { display: none; padding: 0 14px 14px; }
-  .item.open .embed { display: block; }
-  .embed div { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
-  .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .vid { gap: 16px; }
+  .vid > span:first-child { flex: 1; }
+  .vid::before { content: ""; border-left: 11px solid var(--blue); border-top: 7px solid transparent; border-bottom: 7px solid transparent; transition: transform .15s; flex: none; }
   .pack .head { justify-content: space-between; flex-wrap: wrap; }
   .pack .name { flex: 1 1 180px; }
   .code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 16px; font-weight: 500; letter-spacing: .04em; color: var(--chip-text); background: var(--chip-bg); border: 1px solid var(--chip-line); padding: 6px 12px; border-radius: 8px; }
@@ -128,6 +122,7 @@
   /* Closing CTA */
   .closing { text-align: center; padding: 40px 20px 90px; }
   .closing h2 { font-family: var(--display); font-weight: 800; font-size: clamp(36px, 5vw, 58px); line-height: 1; margin: 0 0 14px; }
+  .proof { display: block; width: 100%; max-width: 900px; height: auto; margin: 32px auto 0; border-radius: 18px; border: 1px solid var(--line2); box-shadow: 0 20px 50px rgba(0,0,0,.45); }
   .closing p { color: var(--soft); font-size: 18px; max-width: 640px; margin: 0 auto; }
   footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; text-align: center; padding: 26px 20px 40px; }
 
@@ -161,19 +156,15 @@
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.7 19.7 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4-2 1 1.3 2a19.6 19.6 0 0 0 6-3c.5-5.1-.8-9.5-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
       <span><b>Get the Pack Codes in the Free Discord</b><small>Join 110K+ members</small></span>
     </a>
-    <a class="cta coach" href="https://vip-experience.vercel.app/vip?utm_source=website&amp;utm_medium=tier=list-site&amp;utm_campaign=vip&amp;utm_content=training-routine-website" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.8 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg>
-      <span><b>Plat, Diamond and Champs: Rank Up in 6 Weeks or We Coach You Free</b><small class="apply">Apply here →</small></span>
-    </a>
   </div>
 </header>
 
 <main>
   <h2 class="section-title">Your Daily Routine</h2>
-  <p class="section-sub">One hour, always in this order. Click any mechanic below for my videos, training pack codes and workshop maps.</p>
+  <p class="section-sub">45 minutes of training, then 30–45 minutes of ranked, always in this order. Click any mechanic below for my videos, training pack codes and workshop maps.</p>
 
   <section class="tier" style="--tc: var(--blue)">
-    <div class="tier-name">Session Order<small>60 minutes a day</small></div>
+    <div class="tier-name">Session Order<small>45 min training + 30–45 min ranked</small></div>
     <div class="box">
       <div class="timeline" id="timeline"></div>
       <ol class="steps" id="steps"></ol>
@@ -208,6 +199,7 @@
 <section class="closing">
   <h2>Follow Along With Me</h2>
   <p>This is the exact routine I'm running at Grand Champ 3 to push for SSL. Every pack code is in the free Rocket League Academy Discord.</p>
+  <img class="proof" src="assets/ssl-rank-up.webp" width="2000" height="727" loading="lazy" alt="Rocket League scoreboard: SpookLuke wins and ranks up at 1751 MMR">
   <div class="ctas">
     <a class="cta discord" href="https://discord.gg/gcb-free-729975157011251241" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.7 19.7 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4-2 1 1.3 2a19.6 19.6 0 0 0 6-3c.5-5.1-.8-9.5-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
@@ -237,12 +229,12 @@ const YOUTUBE_ID = "VkTp1yCHQ7I";
 const BLOCKS = [
   { id: "speed",   min: 5,  c: "#2f8fff", name: "Speed & Recoveries",       sub: "warm-up" },
   { id: "touch",   min: 10, c: "#fff100", name: "First Touches & Shooting", sub: "control + finishing" },
-  { id: "fund",    min: 10, c: "#2fd67b", name: "Fundamentals",             sub: "even at GC" },
-  { id: "adv",     min: 10, c: "#5865f2", name: "Advanced: Your Lane",      sub: "game-realistic aerials" },
-  { id: "stretch", min: 10, c: "#ff9b3d", name: "Stretch Mechanic",         sub: "hard but useful" },
+  { id: "fund",    min: 10, c: "#f2f5fa", name: "Fundamentals",             sub: "even at GC" },
+  { id: "adv",     min: 10, c: "#2f8fff", name: "Advanced: Your Lane",      sub: "game-realistic aerials" },
+  { id: "stretch", min: 10, c: "#fff100", name: "Stretch Mechanic",         sub: "hard but useful" },
 ];
-const FUN    = { id: "fun",    min: 5,  c: "#6d7c92", name: "Just for Fun",       sub: "optional, if there's time" };
-const RANKED = { id: "ranked", min: 15, c: "#ff5a52", name: "Ranked With Intent", sub: "react, don't force" };
+const FUN    = { id: "fun",    min: 5,  c: "#f2f5fa", name: "Just for Fun",       sub: "optional, if there's time" };
+const RANKED = { id: "ranked", min: 30, max: 45, c: "#f2f5fa", name: "Ranked With Intent", sub: "react, don't force" };
 
 /* ---------- Mechanics ----------
    Fill in each mechanic's modal here:
@@ -252,99 +244,104 @@ const RANKED = { id: "ranked", min: 15, c: "#ff5a52", name: "Ranked With Intent"
 */
 const MECHANICS = [
   { id: "fast-aerials", block: "speed", name: "Fast Aerials", stars: 3,
-    desc: "Getting to the ball first. The one thing you see in every high-level player.",
+    desc: "Jump, tilt back and boost into your second jump to reach the ball in the air before anyone else.",
     videos: [{ title: "Fast Aerial: 10-Minute Tutorial", url: "https://youtu.be/qSduNdQeL7Q" }],
     packs: [{ name: "Fast Aerials", code: "2BF7-DC0C-3D77-3B5E" }],
     maps: [] },
   { id: "wave-dashes", block: "speed", name: "Wave Dashes", stars: 2,
-    desc: "Land and keep your speed instead of losing it. Crisp movement after every jump.",
-    videos: [{ title: "Old tutorial but still works", url: "https://www.youtube.com/watch?v=FtgzgYhApuU" }],
+    desc: "Flip into the ground as you land to keep your speed instead of losing it after every jump.",
+    videos: [{ title: "2021 Tutorial (Still Works Today)", url: "https://www.youtube.com/watch?v=FtgzgYhApuU" }],
     packs: [{ name: "Freeplay" }],
     maps: [] },
   { id: "recoveries", block: "speed", name: "Recoveries", stars: 3,
-    desc: "Land on your wheels and get straight back into the play. Safe to spam every warm-up.",
+    desc: "Land on your wheels and cancel your flips so you're back in the play the moment you touch the ground.",
     videos: [{title: "11 Recovery Mechanics", url: "https://youtu.be/VLm8_tO6STw?si=Rwvgf3ghdcGOhYLI"}, {title: "Flip Cancels Clip (7:51)", url: "https://youtu.be/VLm8_tO6STw?si=lAPj8r4UOGNTruF-&t=471"}],
     packs: [{name: "Air Roll Shots", code: "84D2-072D-80CF-7D0D"}, {name: "Freeplay"}],
     maps: [{name: "Hornet's Nest", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=1827631206&searchtext=hornet"}, {name: "Dacia Spring Electric", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=2789353463&searchtext=dacia"}] },
   { id: "speed-flips", block: "speed", name: "Speed Flips", stars: 3,
-    desc: "Win kickoffs and loose balls. Worth more than any flashy mechanic you can't use on a kickoff.",
-    videos: [{title: "Popular Speedflip Tutorial", url: "https://youtu.be/adTqmQlMRV0?si=hX8dBO4GlEduDAbe"}, {title: "Controller Tutorial", url: "https://youtu.be/T2VN098e5-U?si=78T10PMzjuTVsB0t"}, {title: "KBM Tutorial", url: "https://youtu.be/AFOggihtHYQ?si=S6Q5eHxy4q6hA3j2"}],
+    desc: "Cancel a diagonal flip to win kickoffs and get to loose balls before anyone else.",
+    videos: [{title: "Controller Tutorial", url: "https://youtu.be/T2VN098e5-U?si=78T10PMzjuTVsB0t"}, {title: "KBM Tutorial", url: "https://youtu.be/AFOggihtHYQ?si=S6Q5eHxy4q6hA3j2"}],
     packs: [{name: "Musty Speedflip Kickoff Test", code: "A503-264C-A7EB-D282"}],
     maps: [] },
 
   { id: "aerial-catches", block: "touch", name: "Aerial Catches", stars: 4,
-    desc: "Kill the ball's speed on your first touch so you keep possession in the air.",
+    desc: "Kill the ball's speed with your first touch in the air so you keep possession instead of knocking it away.",
+    videos: [{ title: "How to Get Perfect First Touches in Rocket League", url: "https://www.youtube.com/watch?v=ljwzx4cVixg" }],
+    packs: [{ name: "Aerial Catches", code: "77BF-A58C-D4CC-299A" }, { name: "Super Glue", code: "633B-8061-51D0-2424" }, { name: "Multi-Touch Training", code: "FC66-9CF9-A938-A88E" }],
+    maps: [] },
+  { id: "ground-catches", block: "touch", name: "Ground Catches", stars: 3,
+    desc: "Catch the ball cleanly on the ground so every dribble and flick starts under control.",
     videos: [{title: "Catches & Flicks Short (30s)", url: "https://www.youtube.com/watch?v=pNEDt-k5mh4"}, {title: "Catches Explained (40 Mechanics to Skyrocket Your Rank)", url: "https://youtu.be/tx2b3eBLqas?si=fHB_r4NahrkhOkFr&t=3090"}, {title: "Basic Flicks Explained (40 Mechanics to Skyrocket Your Rank)", url: "https://youtu.be/tx2b3eBLqas?si=ejQWsVuewDNggJXU&t=3620"}],
     packs: [{name: "Kevpert Catches Ground 1 F7", code: "8FA1-DC94-C18D-D82B"}, {name: "Drift Catch Training", code: "2258-FBD1-2CAE-0246"}, {name: "Catch And Dribble", code: "86B0-EC72-7185-844C"}, {name: "Freeplay"}],
     maps: [{name: "Dribbling Challenge 2", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=964271505&searchtext=dribbling+challenge"}] },
   { id: "air-roll-control", block: "touch", name: "Air Roll Control", stars: 4,
-    desc: "Air roll left and right for full 3D movement. Your aerial car control can't be too good.",
+    desc: "Air roll left and right with full 3D control so every first touch and air dribble feels clean.",
     videos: [{title: "In-Depth 1-Hour Guide", url: "https://youtu.be/gfgJBIcg4rg?si=RuEuPmdDy_stkOWF"}, {title: "8-Part Air Roll Moves Playlist", url: "https://www.youtube.com/watch?v=98ZYJB7iScE&list=PLLAQpvpOeHFus0ixWUEv5cPfDi0SuEIDc"}],
     packs: [{name: "Freeplay", note: "No training pack needed — just drill it in freeplay."}, {name: "Air Roll Details Spreadsheet", url: "https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vSYJYUHKbtl-BAYQ82z_0Iwd_nMyw0WYzqNsHq35KtSberxjaswCaNLGmzmxASDzDJLxsbFs_cRJNwH/pubhtml"}, {name: "Kevpert Aerial Car Control", code: "A3E1-92C2-8757-4195"}],
     maps: [{name: "Speed Jump Boost", author: "DMC", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=1421195368"}, {name: "Lethamyr's Neon Heights Rings (Hard Mode)", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=2468375059"}, {name: "Speed Jump: Rings 3", author: "DMC", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=1671658424&searchtext=speed+jump"}, {name: "Lethamyr's Giant Rings", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=2104185189&searchtext=rings"}, {name: "Plumato's Rings", author: "JRsuhi", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=2970099695&searchtext=rings"}] },
   { id: "wall-stops", block: "touch", name: "Wall Stops", stars: 3,
-    desc: "Park the ball on the wall instead of blindly slamming it downfield.",
+    desc: "Park the ball dead on the wall instead of blindly slamming it downfield.",
     videos: [{title: "Wall Stops", url: "https://youtu.be/tx2b3eBLqas?si=fMR2cBPsuhm7mZIU&t=2096"}, {title: "Glue Touches Explained by Pro", url: "https://youtu.be/rbqp6yo94cc?si=P2fhFqYyj9x2WGff"}],
     packs: [{name: "Wall Stops", code: "5FEA-4927-9052-664F"}, {name: "Super Glue", code: "633B-8061-51D0-2424"}],
     maps: [] },
   { id: "air-roll-shooting", block: "touch", name: "Air Roll Shooting", stars: 4,
-    desc: "Use air roll to aim and add power so shots go exactly where you want them.",
+    desc: "Use air roll to aim and add power so your shots go exactly where you want them.",
     videos: [{title: "25-Minute Raw Tutorial", url: "https://youtu.be/xp6ybiE1o0g?si=3MxB_4F2XWyUti18"}, {title: "3-Minute Tutorial", url: "https://youtu.be/Q6uVIkBYIsY?si=EQdVdyUvJ_1i7T-4"}],
     packs: [{name: "Air Roll Shots", code: "84D2-072D-80CF-7D0D"}, {name: "One-Time Finishing", code: "BDF5-4177-809E-456A"}],
     maps: [{name: "Aim Training", author: "CoCo", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=1906378036"}, {name: "Louie's Shooting Challenge", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=3204252388"}] },
 
-  { id: "freeplay-speed", block: "fund", name: "Free Play Speed Touches", stars: 2,
-    desc: "Hitting the ball around free play at full speed. The touch everything else is built on.",
+  { id: "freeplay-powershots", block: "fund", name: "Freeplay Powershots", stars: 2,
+    desc: "Hit the ball around in freeplay at full speed to practice power and consistency.",
     videos: [],
     packs: [{name: "Freeplay"}],
     maps: [] },
   { id: "sidewall-reads", block: "fund", name: "Sidewall Reads", stars: 2,
     desc: "Read where the ball comes off the sidewall and get there before anyone else.", videos: [], packs: [], maps: [] },
   { id: "quick-dribbles", block: "fund", name: "Quick Dribbles", stars: 2,
-    desc: "Short, fast carries into a flick or a pass. Not five seconds of 360 dribbling.",
+    desc: "Use short, fast carries to set up a flick or a pass instead of dribbling for five seconds.",
     videos: [{title: "5 Levels to Master Dribbling", url: "https://youtu.be/ko-QwAwhv18?si=pA_BtvApWbXbTDHu"}],
     packs: [{name: "Dribble Training", code: "04C1-42C8-6E5D-6F75"}, {name: "Kevpert Catches Ground 1 F7", code: "8FA1-DC94-C18D-D82B", note: "Some shots are easier and some are too advanced for basic dribbling."}],
     maps: [{name: "Noob Dribble", author: "dmc", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=1843822064"}] },
   { id: "simple-flicks", block: "fund", name: "45° & Diagonal Flicks", stars: 3,
-    desc: "The 45° and diagonal speed flip flick score way more goals than fancy flicks.",
+    desc: "Drill the 45° and diagonal speed flip flick, since they score way more goals than fancy flicks.",
     videos: [{title: "Intermediate Flicks Explained (40 Mechanics to Skyrocket Your Rank)", url: "https://youtu.be/tx2b3eBLqas?si=SvLN-KRWVp3nqaZ4&t=3747"}],
     packs: [{name: "Kevpert Catches Ground 1 F7", code: "8FA1-DC94-C18D-D82B"}, {name: "Freeplay"}],
     maps: [] },
 
   { id: "realistic-air-dribbles", block: "adv", name: "Realistic Air Dribbles", stars: 4,
-    desc: "Setups that actually show up in ranked, not cookie-cutter wall setups at the opponent's net.",
+    desc: "Practice the setups that actually show up in ranked, not cookie-cutter wall setups at the opponent's net.",
     videos: [{title: "Full Air Dribble Guide (1:40:00)", url: "https://www.youtube.com/watch?v=ItE7xQpkfMA"}, {title: "Quick 5-Minute Tutorial", url: "https://www.youtube.com/watch?v=PJ0KF42Vo50"}],
     packs: [{name: "JAKERL: Airswall Dribbles", code: "9D87-258C-3C05-6FA9"}, {name: "Realistic Air Dribbles", code: "D74D-FB19-06F3-CC67"}, {name: "1 Bounce Air Dribble", code: "5D07-D0AA-964D-41D9"}, {name: "Air Dribble Details Spreadsheet", url: "https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vSviaLGX-yKkBX8OAqHnPngr4R-Cjj5KIGZ0EEpNFqk7lmB15GluJ04olTyv7X1O9w9T7eon4ucaFgv/pubhtml"}],
     maps: [{name: "Air Dribble Melee Single Player", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=2503669574&searchtext=air+dribble+melee"}, {name: "Air Dribble Hoops", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=2100268170&searchtext=dribbling"}] },
   { id: "cross-map-air-dribbles", block: "adv", name: "Cross-Map Air Dribbles", stars: 5,
-    desc: "Long carries from deep in your half. Where I think 2027 pro play is heading.",
+    desc: "Carry the ball all the way from deep in your own half, which is where I think 2027 pro play is heading.",
     videos: [{title: "Cross-Map Air Dribble Guide", url: "https://youtu.be/GbjrT9hPy1s?si=FO2rAa0f3eO8NxrE"}, {title: "Cross-Map Air Dribble Breakdown", url: "https://youtu.be/pOR9uOSpX0w?si=yXZMFcwqmJdLY37z"}, {title: "Explained by a Pro", url: "https://youtu.be/zOxOpBB_bqw?si=QHVdn5nQpzlh8QUI"}],
     packs: [{name: "Cross Map Air (Croozen)", code: "826C-F6CD-DC38-41BA"}, {name: "The Dribble Gym", code: "30C0-1074-CE9F-75D5"}, {name: "Freeplay"}],
     maps: [] },
   { id: "ground-air-dribbles", block: "adv", name: "Ground Air Dribbles", stars: 4,
-    desc: "Pop the ball off the ground into a full carry, no wall needed.",
+    desc: "Pop the ball off the ground or a bounce into a full carry without waiting for a wall setup.",
     videos: [{title: "All Setups", url: "https://youtu.be/3miaW-kwQQg?si=PXyA--W5UtjbgvKZ"}, {title: "Explained by a Pro", url: "https://youtu.be/J-b7k_V3MrU?si=GvfycyMr8EMv6Y6j"}],
     packs: [{name: "Realistic Air Dribbles", code: "D74D-FB19-06F3-CC67"}, {name: "Freeplay"}],
     maps: [] },
   { id: "midair-catch", block: "adv", name: "Midair Catch → Air Dribble", stars: 5,
     desc: "Catch the ball midair or off a bounce from deep in your zone and carry it up the field.",
-    videos: [{title: "All Setups", url: "https://youtu.be/3miaW-kwQQg?si=PXyA--W5UtjbgvKZ"}, {title: "Explained by a Pro", url: "https://youtu.be/J-b7k_V3MrU?si=GvfycyMr8EMv6Y6j"}],
-    packs: [{name: "Realistic Air Dribbles", code: "D74D-FB19-06F3-CC67"}, {name: "Freeplay"}],
+    videos: [{ title: "How to Get Perfect First Touches in Rocket League", url: "https://www.youtube.com/watch?v=ljwzx4cVixg" }],
+    packs: [{ name: "Aerial Catches", code: "77BF-A58C-D4CC-299A" }, { name: "Super Glue", code: "633B-8061-51D0-2424" }, { name: "Multi-Touch Training", code: "FC66-9CF9-A938-A88E" }],
     maps: [] },
 
   { id: "pop-resets", block: "stretch", name: "Pop Resets", stars: 5,
-    desc: "The most popular reset for both freestyle and ranked. A real challenge for me, and useful at GC3.",
-    videos: [{title: "Pop Resets", url: "https://youtu.be/XI8SkoYVs2g?si=KN-ag8NqZXYslA5V"}, {title: "Pop Resets Coaching VOD", url: "https://youtu.be/etAZwCu0TE0?si=oogpjXwHiAD7u__U"}],
+    desc: "Extend your air dribble with a reset so there's nothing for a defender to camp.",
+    videos: [{title: "How To Pop Reset in Rocket League: Full Step-by-Step Guide", url: "https://www.youtube.com/watch?v=lEo6p4RQhn4"}, {title: "Pop Resets Coaching VOD", url: "https://youtu.be/etAZwCu0TE0?si=oogpjXwHiAD7u__U"}],
     packs: [{name: "Pop Reset", code: "69BB-46AD-757C-852B"}],
     maps: [] },
 
   { id: "fancy-flicks", block: "fun", name: "Fancy Flicks", stars: 3,
-    desc: "Fun to hit, rarely what wins a 2s or 3s game. Only if you have time left.",
+    desc: "Save musty and breezi flicks for the last few minutes, since they're fun but rarely win a 2s or 3s game.",
     videos: [{title: "Musty Flick", url: "https://youtu.be/tx2b3eBLqas?si=9FAE4rULnEc8sqqk&t=3840"}],
     packs: [{name: "Freeplay"}],
     maps: [] },
   { id: "niche-mechanics", block: "fun", name: "Niche Mechanics", stars: 3,
-    desc: "Anything you just want to try. Keep it to the last few minutes.",
+    desc: "Try wall dashes, zap dashes or the Mina flip if you have time left, just for fun.",
     videos: [{title: "Wall Dash Tutorial", url: "https://youtu.be/-fYf-ymimYs?si=umCI7EgKofbHT03x"}, {title: "Mina Flip", url: "https://youtu.be/tx2b3eBLqas?si=BmNw52b2pUd2XTER&t=787"}, {title: "Zap Dash", url: "https://youtu.be/tx2b3eBLqas?si=9_chbKP1i-1w7CQh&t=546"}],
     packs: [{name: "Freeplay"}],
     maps: [] },
@@ -354,18 +351,7 @@ const MECHANICS = [
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 const stars = n => "★".repeat(n) + `<i>${"★".repeat(5 - n)}</i>`;
-// Builds a YouTube embed URL from any youtu.be / watch / shorts link, keeping ?t= and &list=
-function ytEmbed(url) {
-  const id = ytId(url); if (!id) return "";
-  const q = new URLSearchParams(String(url).split("?")[1] || "");
-  const t = q.get("t"), list = q.get("list");
-  const params = new URLSearchParams({ autoplay: 1 });
-  if (t) params.set("start", parseInt(t, 10));
-  if (list) params.set("list", list);
-  return `https://www.youtube.com/embed/${id}?${params}`;
-}
 const WORKSHOP_TUTORIAL = { name: "How to Play Workshop Maps (Epic Games & Steam)", url: "https://www.youtube.com/watch?v=cXaArBGatLI" };
-const ytId = url => (String(url).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/) || [])[1] || (/^[\w-]{11}$/.test(url) ? url : "");
 const fmt = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
 const allBlocks = [...BLOCKS, FUN];
 const blockOf = id => allBlocks.find(b => b.id === id);
@@ -374,18 +360,19 @@ const blockOf = id => allBlocks.find(b => b.id === id);
 (function renderRoutine() {
   const rows = [...BLOCKS, RANKED];
   const total = rows.reduce((a, b) => a + b.min, 0);
-  $("timeline").innerHTML = rows.map(b => `<div style="flex:${b.min};background:${b.c}" title="${b.name}: ${b.min} min"></div>`).join("");
+  $("timeline").innerHTML = rows.map(b => `<div style="flex:${b.min};background:${b.c}" title="${b.name}: ${b.max ? b.min + "–" + b.max : b.min} min"></div>`).join("");
   let t = 0;
   const li = rows.map(b => {
     const mechs = MECHANICS.filter(m => m.block === b.id).map(m => m.name);
     const sub = b.id === "ranked" ? "If you're feeling good. Stay focused, react to what you see, don't force what you trained." : mechs.join(" · ");
-    const name = b.id === "ranked" ? b.name : `<a href="#block-${b.id}">${b.name}</a>`;
-    const row = `<li style="--c:${b.c}"><div>${name}<small>${sub}</small></div><div class="t"><b>${b.min} min</b><span>${fmt(t)}–${fmt(t + b.min)}</span></div></li>`;
+    const name = b.id === "ranked" ? `<span class="nm">${b.name}</span>` : `<a href="#block-${b.id}">${b.name}</a>`;
+    const len = b.max ? `${b.min}–${b.max}` : b.min, end = t + (b.max || b.min);
+    const row = `<li style="--c:${b.c}"><div>${name}<small>${sub}</small></div><div class="t"><b>${len} min</b><span>${fmt(t)}–${fmt(end)}</span></div></li>`;
     t += b.min; return row;
   });
   li.splice(BLOCKS.length, 0, `<li style="--c:${FUN.c}"><div><a href="#block-fun">${FUN.name}</a><small>Optional. Take it out of your ranked time if you want it.</small></div><div class="t"><b>0–${FUN.min} min</b><span>optional</span></div></li>`);
   $("steps").innerHTML = li.join("");
-  console.assert(total === 60, "Daily routine should add up to 60 minutes");
+  console.assert(total === 75, "45 min of training plus at least 30 min of ranked");
 })();
 
 /* ---------- Mechanic tiles ---------- */
@@ -416,10 +403,8 @@ function openMechanic(id) {
   $("mDesc").textContent = m.desc;
 
   $("mVideos").innerHTML = m.videos.length ? m.videos.map(v => `
-    <div class="item video-item" data-embed="${esc(ytEmbed(v.url))}">
-      <button class="head">${esc(v.title)}</button>
-      <div class="embed"><div></div></div>
-    </div>`).join("") : `<div class="empty">No videos linked yet.</div>`;
+    <div class="item"><a class="head vid" href="${esc(v.url)}" target="_blank" rel="noopener"><span>${esc(v.title)}</span><span class="go">Watch ↗</span></a></div>`).join("")
+    : `<div class="empty">No videos linked yet.</div>`;
 
   const note = x => x.note ? `<div class="pnote">${esc(x.note)}</div>` : "";
   $("mPacks").innerHTML = m.packs.length ? m.packs.map(p => p.url && !p.code
@@ -447,7 +432,6 @@ function closeModal() {
   if (!overlay.classList.contains("open")) return;
   overlay.classList.remove("open");
   document.body.classList.remove("locked");
-  overlay.querySelectorAll("iframe").forEach(f => f.remove());
   history.replaceState(null, "", location.pathname + location.search);
   if (lastFocus) lastFocus.focus();
 }
@@ -458,15 +442,6 @@ overlay.addEventListener("click", e => { if (e.target === overlay) closeModal();
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
 overlay.addEventListener("click", e => {
-  const head = e.target.closest(".video-item > button.head");
-  if (head) {
-    const item = head.parentElement, box = item.querySelector(".embed div");
-    item.classList.toggle("open");
-    if (item.classList.contains("open") && !box.firstChild && item.dataset.embed)
-      box.innerHTML = `<iframe src="${item.dataset.embed}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-    if (!item.classList.contains("open")) box.innerHTML = "";
-    return;
-  }
   const btn = e.target.closest(".copy");
   if (btn) {
     const done = () => { btn.textContent = "Copied!"; btn.classList.add("ok"); setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("ok"); }, 1500); };
