@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rocket League Training Routine – Mechanics Like a Pro</title>
+<title>SpookyLuke's Road to SSL Training Routine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #070d18; --strip: #050a13; --box: #08111f; --card: #0b1626; --line: #1a283c; --line2: #22344d;
-    --text: #f2f5fa; --muted: #9aa8bd; --dim: #6d7c92;
-    --blue: #2f8fff; --chip-bg: #0d2240; --chip-line: #1d4580; --chip-text: #4aa3ff;
+    --bg: #070d18; --box: #08111f; --card: #0b1626; --modal: #0a1424; --line: #1a283c; --line2: #22344d;
+    --text: #f2f5fa; --muted: #9aa8bd; --soft: #b8c4d6; --dim: #6d7c92;
+    --blue: #2f8fff; --btn: #0a6cff; --chip-bg: #0d2240; --chip-line: #1d4580; --chip-text: #4aa3ff;
     --yellow: #fff100; --discord: #5865f2; --red: #ff5a52; --orange: #ff9b3d; --green: #2fd67b;
     --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
     --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -19,199 +19,169 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; font-family: var(--body); background: var(--bg); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  body.locked { overflow: hidden; }
   a { color: inherit; }
+  button { font-family: inherit; }
 
   /* ---------- Hero ---------- */
-  .hero { text-align: center; padding: 80px 20px 56px; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(47,143,255,.10), transparent 70%); }
+  .hero { text-align: center; padding: 80px 20px 64px; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(47,143,255,.10), transparent 70%); }
   .badge { display: inline-block; font-size: 15px; font-weight: 800; letter-spacing: .22em; color: var(--yellow); border: 1.5px solid rgba(255,241,0,.45); background: rgba(255,241,0,.04); padding: 7px 20px; border-radius: 999px; }
-  h1 { font-family: var(--display); font-weight: 800; font-size: clamp(44px, 7.4vw, 84px); line-height: .98; letter-spacing: -.01em; margin: 22px auto 18px; max-width: 1000px; }
-  .lead { color: #b8c4d6; font-size: clamp(17px, 2vw, 21px); max-width: 760px; margin: 0 auto; }
+  h1 { font-family: var(--display); font-weight: 800; font-size: clamp(44px, 7.4vw, 84px); line-height: .98; letter-spacing: -.01em; margin: 22px auto 18px; max-width: 1100px; }
+  .lead { color: var(--soft); font-size: clamp(17px, 2vw, 21px); max-width: 760px; margin: 0 auto; }
 
   .video { position: relative; max-width: 1060px; margin: 44px auto 0; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; border: 1px solid var(--line2);
     background: radial-gradient(ellipse at 30% 30%, rgba(47,143,255,.25), transparent 55%), radial-gradient(ellipse at 80% 70%, rgba(88,101,242,.25), transparent 55%), #0a1424; }
   .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .video .ph { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 22px; cursor: pointer; }
+  .video .ph { position: absolute; inset: 0; display: grid; place-items: center; cursor: pointer; }
   .play { width: 120px; height: 120px; border-radius: 50%; background: #1d8bff; display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(29,139,255,.18), 0 18px 50px rgba(29,139,255,.45); transition: transform .2s; }
   .video .ph:hover .play { transform: scale(1.06); }
   .play svg { width: 44px; margin-left: 8px; fill: #fff; }
-  .video .cap { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 5vw, 64px); text-transform: uppercase; letter-spacing: .01em; text-shadow: 0 4px 0 rgba(0,0,0,.5); }
 
   .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 36px; }
-  .cta { display: flex; align-items: center; gap: 18px; text-align: left; text-decoration: none; padding: 16px 34px 16px 30px; border-radius: 999px; transition: transform .15s, box-shadow .15s; }
+  .cta { display: flex; align-items: center; gap: 18px; text-align: left; text-decoration: none; padding: 16px 34px 16px 30px; border-radius: 999px; transition: transform .15s; max-width: 100%; }
   .cta:hover { transform: translateY(-2px); }
-  .cta b { display: block; font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+  .cta b { display: block; font-size: 20px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
   .cta small { display: block; font-size: 15px; opacity: .85; }
   .cta svg { width: 28px; height: 28px; flex: none; }
   .cta.discord { background: var(--discord); color: #fff; box-shadow: 0 10px 40px rgba(88,101,242,.45); }
   .cta.coach { background: var(--yellow); color: #0a0f1a; box-shadow: 0 10px 40px rgba(255,241,0,.35); }
+  .cta.coach .apply { display: inline-block; margin-top: 4px; font-size: 14px; font-weight: 800; opacity: 1; background: #0a0f1a; color: var(--yellow); padding: 2px 12px; border-radius: 999px; }
 
-  /* ---------- Control strip ---------- */
-  .strip { position: sticky; top: 0; z-index: 10; background: rgba(5,10,19,.92); backdrop-filter: blur(10px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .strip .in { max-width: 1400px; margin: 0 auto; padding: 14px 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 36px; }
-  .field { display: flex; align-items: center; gap: 16px; }
-  .label { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  select { appearance: none; font: 700 17px var(--body); color: var(--text); background: var(--box) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23f2f5fa' stroke-width='2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center;
-    border: 1px solid var(--line2); border-radius: 10px; padding: 12px 46px 12px 22px; cursor: pointer; }
-  select:focus { outline: 2px solid var(--blue); outline-offset: 2px; }
-  .total { color: var(--muted); font-size: 15px; margin-left: auto; }
-  .total b { color: var(--text); }
-
-  /* ---------- Tier rows ---------- */
-  main { max-width: 1400px; margin: 0 auto; padding: 44px 40px 20px; }
+  /* ---------- Layout ---------- */
+  main { max-width: 1400px; margin: 0 auto; padding: 56px 40px 20px; border-top: 1px solid var(--line); }
+  .section-title { font-family: var(--display); font-weight: 800; font-size: clamp(36px, 5vw, 56px); line-height: 1; text-align: center; margin: 0 0 10px; }
+  .section-sub { text-align: center; color: var(--soft); font-size: 18px; max-width: 720px; margin: 0 auto 36px; }
   .tier { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: center; margin-bottom: 44px; }
   .tier-name { font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1.05; text-align: center; color: var(--tc, var(--text)); }
-  .tier-name small { display: block; font-family: var(--body); font-weight: 500; font-size: 14px; color: var(--dim); margin-top: 6px; letter-spacing: 0; }
+  .tier-name small { display: block; font-family: var(--body); font-weight: 600; font-size: 15px; color: var(--dim); margin-top: 6px; }
   .box { background: var(--box); border: 1.5px solid var(--line2); border-radius: 28px; padding: 26px; }
+  .box > .intro { color: var(--soft); font-size: 17px; margin: 0 4px 22px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px 18px; display: flex; flex-direction: column; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px 18px; display: flex; flex-direction: column; text-align: left; color: inherit; font: inherit; }
+  button.card { cursor: pointer; transition: border-color .15s, transform .15s; }
+  button.card:hover { border-color: var(--chip-line); transform: translateY(-2px); }
+  button.card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   .card h3 { margin: 0 0 12px; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
   .row { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 17px; margin-bottom: 12px; }
-  .stars { color: var(--yellow); letter-spacing: 2px; font-size: 20px; }
+  .stars { color: var(--yellow); letter-spacing: 2px; font-size: 20px; white-space: nowrap; }
   .stars i { color: #2a3850; font-style: normal; }
   .chip { align-self: flex-start; display: inline-block; font-size: 15px; font-weight: 700; color: var(--chip-text); background: var(--chip-bg); border: 1px solid var(--chip-line); padding: 4px 13px; border-radius: 999px; margin-bottom: 14px; }
-  .card p { margin: 0; color: #b8c4d6; font-size: 17px; line-height: 1.5; }
-  .drills { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 6px; }
-  .drills li { position: relative; padding-left: 18px; font-size: 15px; color: var(--text); }
-  .drills li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--blue)); }
-  .foot { margin-top: auto; padding-top: 16px; }
-  .foot > div { border-top: 1px solid var(--line2); padding-top: 14px; display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; color: var(--chip-text); font-size: 17px; }
-  .foot span { color: var(--muted); font-weight: 500; font-size: 15px; }
-  .big { font-family: var(--display); font-weight: 800; font-size: 46px; line-height: 1; color: var(--c, var(--text)); }
-  .split-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .card p { margin: 0; color: var(--soft); font-size: 17px; line-height: 1.5; }
+  .more { margin-top: auto; padding-top: 16px; width: 100%; }
+  .more span { display: block; border-top: 1px solid var(--line2); padding-top: 14px; text-align: right; font-weight: 700; color: var(--chip-text); font-size: 17px; }
 
-  .bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin: 2px 0 24px; gap: 3px; }
-  .bar div { height: 100%; }
-  .bar div:first-child { border-radius: 999px 0 0 999px; } .bar div:last-child { border-radius: 0 999px 999px 0; }
-
-  /* Session order */
+  /* Daily routine */
   ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: s; }
   ol.steps li { counter-increment: s; display: grid; grid-template-columns: 48px 1fr auto; gap: 18px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 22px; }
   ol.steps li::before { content: counter(s); width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 24px; background: var(--c, var(--blue)); color: #070d18; }
-  ol.steps b { font-size: 19px; }
+  ol.steps a { font-size: 19px; font-weight: 700; text-decoration: none; }
+  ol.steps a:hover { color: var(--chip-text); }
   ol.steps small { display: block; color: var(--muted); font-size: 15px; }
-  ol.steps .t { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--chip-text); font-size: 17px; white-space: nowrap; }
+  ol.steps .t { text-align: right; white-space: nowrap; }
+  ol.steps .t b { display: block; font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1; color: var(--c); }
+  ol.steps .t span { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .timeline { display: flex; height: 14px; gap: 3px; margin: 0 0 22px; }
+  .timeline div { height: 100%; }
+  .timeline div:first-child { border-radius: 999px 0 0 999px; } .timeline div:last-child { border-radius: 0 999px 999px 0; }
   .note { color: var(--muted); font-size: 16px; margin: 18px 4px 0; }
-
-  /* Tracker */
-  .day h3 { display: flex; justify-content: space-between; align-items: center; }
-  .done { font-size: 13px; font-weight: 800; color: #0a0f1a; background: var(--yellow); padding: 3px 10px; border-radius: 999px; }
-  .day label { display: flex; gap: 12px; align-items: center; font-size: 16px; padding: 7px 0; cursor: pointer; color: #c8d2e0; }
-  .day input { appearance: none; width: 22px; height: 22px; flex: none; border: 1.5px solid var(--line2); border-radius: 6px; background: var(--box); display: grid; place-items: center; cursor: pointer; }
-  .day input:checked { background: var(--blue); border-color: var(--blue); }
-  .day input:checked::after { content: "✓"; color: #fff; font-weight: 800; font-size: 14px; }
-  .day input:checked + span { color: var(--muted); text-decoration: line-through; }
-  .reset { margin-top: 18px; background: transparent; color: var(--muted); border: 1px solid var(--line2); border-radius: 999px; padding: 10px 20px; font: 600 15px var(--body); cursor: pointer; }
-  .reset:hover { color: var(--text); border-color: var(--muted); }
 
   .warn { border-color: rgba(255,155,61,.45); background: linear-gradient(180deg, rgba(255,155,61,.07), transparent 70%), var(--card); }
   .warn .chip { color: var(--orange); background: rgba(255,155,61,.1); border-color: rgba(255,155,61,.4); }
 
+  /* ---------- Modal ---------- */
+  .overlay { position: fixed; inset: 0; z-index: 50; background: rgba(2,6,12,.78); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 20px; }
+  .overlay.open { display: flex; }
+  .modal { position: relative; width: 100%; max-width: 760px; max-height: calc(100vh - 40px); overflow-y: auto; background: var(--modal); border: 1px solid var(--line2); border-radius: 28px; padding: 38px 32px 32px; }
+  .modal h2 { font-family: var(--display); font-weight: 800; font-size: 38px; line-height: 1.05; margin: 0 56px 14px 0; }
+  .modal .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 18px; }
+  .modal .meta .chip { margin: 0; }
+  .modal .meta .stars { font-size: 24px; }
+  .modal .desc { color: var(--soft); font-size: 19px; margin: 0; padding-bottom: 26px; border-bottom: 1px solid var(--line2); }
+  .close { position: absolute; top: 22px; right: 22px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line2); background: var(--bg); color: var(--text); font-size: 22px; cursor: pointer; }
+  .close:hover { border-color: var(--muted); }
+  .modal h4 { font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: .06em; text-transform: uppercase; color: var(--yellow); margin: 28px 0 12px; }
+  .list { display: grid; gap: 12px; }
+  .item { background: #050b15; border: 1px solid var(--line); border-radius: 14px; }
+  .item > .head { display: flex; align-items: center; gap: 16px; padding: 18px 20px; font-size: 19px; font-weight: 700; min-height: 62px; }
+  button.head { width: 100%; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; }
+  button.head::before { content: ""; border-left: 11px solid var(--blue); border-top: 7px solid transparent; border-bottom: 7px solid transparent; transition: transform .15s; flex: none; }
+  .item.open button.head::before { transform: rotate(90deg); }
+  .item .embed { display: none; padding: 0 14px 14px; }
+  .item.open .embed { display: block; }
+  .embed div { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
+  .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .pack .head { justify-content: space-between; flex-wrap: wrap; }
+  .pack .name { flex: 1 1 180px; }
+  .code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 16px; font-weight: 500; letter-spacing: .04em; color: var(--chip-text); background: var(--chip-bg); border: 1px solid var(--chip-line); padding: 6px 12px; border-radius: 8px; }
+  .copy { background: var(--btn); color: #fff; border: 0; border-radius: 8px; padding: 8px 16px; font-size: 17px; font-weight: 800; cursor: pointer; min-width: 84px; }
+  .copy.ok { background: var(--green); color: #04121f; }
+  a.head { text-decoration: none; justify-content: space-between; }
+  a.head:hover { color: var(--chip-text); }
+  .empty { border: 1px dashed var(--line2); border-radius: 14px; padding: 18px 20px; color: var(--muted); font-style: italic; font-size: 18px; background: #050b15; }
+
   /* Closing CTA */
   .closing { text-align: center; padding: 40px 20px 90px; }
   .closing h2 { font-family: var(--display); font-weight: 800; font-size: clamp(36px, 5vw, 58px); line-height: 1; margin: 0 0 14px; }
-  .closing p { color: #b8c4d6; font-size: 18px; max-width: 640px; margin: 0 auto; }
+  .closing p { color: var(--soft); font-size: 18px; max-width: 640px; margin: 0 auto; }
   footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; text-align: center; padding: 26px 20px 40px; }
 
   @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } .tier { grid-template-columns: 160px 1fr; gap: 20px; } }
   @media (max-width: 760px) {
-    main { padding: 28px 16px 10px; } .strip .in { padding: 12px 16px; } .total { margin-left: 0; }
+    main { padding: 36px 16px 10px; }
     .grid { grid-template-columns: 1fr; } .box { padding: 16px; border-radius: 22px; }
     .tier { grid-template-columns: 1fr; gap: 12px; } .tier-name { text-align: left; font-size: 28px; }
     .tier-name small { display: inline; margin-left: 8px; }
-    ol.steps li { grid-template-columns: 42px 1fr; } ol.steps .t { grid-column: 2; }
+    ol.steps li { grid-template-columns: 42px 1fr auto; gap: 12px; padding: 14px; }
     .cta { padding: 14px 24px; } .cta b { font-size: 18px; }
-    .play { width: 72px; height: 72px; } .play svg { width: 28px; margin-left: 5px; } .video .ph { gap: 12px; }
+    .play { width: 72px; height: 72px; } .play svg { width: 28px; margin-left: 5px; }
+    .modal { padding: 30px 18px 22px; border-radius: 22px; } .modal h2 { font-size: 32px; }
+    .close { top: 16px; right: 16px; width: 42px; height: 42px; }
   }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <span class="badge">UPDATED FOR 2026</span>
-  <h1>Rocket League Training Routine</h1>
-  <p class="lead">Mechanics of a pro, not a freestyler. A weekly plan built for people with a job, school and a life: 3–4 days a week, an hour or two per session. Set your schedule below and get your minutes for every block.</p>
+  <span class="badge">UPDATED FOR 2027</span>
+  <h1>SpookyLuke's Road to SSL Training Routine</h1>
+  <p class="lead">I built this routine to get mechanical without becoming a freestyler. Follow this plan 3–4 days a week to get mechanical with only an hour or two per day.</p>
 
   <div class="video" id="video">
-    <div class="ph">
-      <div class="play"><svg viewBox="0 0 24 24"><path d="M5 3.5v17l15-8.5z"/></svg></div>
-      <div class="cap">Watch the full breakdown</div>
-    </div>
+    <div class="ph"><div class="play"><svg viewBox="0 0 24 24"><path d="M5 3.5v17l15-8.5z"/></svg></div></div>
   </div>
 
   <div class="ctas">
     <a class="cta discord" href="https://discord.gg/gcb-free-729975157011251241" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.7 19.7 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4-2 1 1.3 2a19.6 19.6 0 0 0 6-3c.5-5.1-.8-9.5-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
-      <span><b>Get the Pack Codes in the Discord</b><small>Free · 110K+ members · every pack from this routine</small></span>
+      <span><b>Get the Pack Codes in the Free Discord</b><small>Join 110K+ members</small></span>
     </a>
     <a class="cta coach" href="https://vip-experience.vercel.app/vip?utm_source=website&amp;utm_medium=tier=list-site&amp;utm_campaign=vip&amp;utm_content=training-routine-website" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.8 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg>
-      <span><b>Get 1-1 Coaching With Me and Pros</b><small>Plat–Champ: rank up in 6 weeks or we coach you free</small></span>
+      <span><b>Plat, Diamond and Champs: Rank Up in 6 Weeks or We Coach You Free</b><small class="apply">Apply here →</small></span>
     </a>
   </div>
 </header>
 
-<div class="strip">
-  <div class="in">
-    <div class="field">
-      <span class="label">Days / week</span>
-      <select id="days">
-        <option value="3">3 days</option>
-        <option value="4">4 days</option>
-      </select>
-    </div>
-    <div class="field">
-      <span class="label">Session length</span>
-      <select id="mins">
-        <option value="45">45 min</option>
-        <option value="60">60 min</option>
-        <option value="75">75 min</option>
-        <option value="90">90 min</option>
-        <option value="105">105 min</option>
-        <option value="120">120 min</option>
-      </select>
-    </div>
-    <div class="total" id="weekTotal"></div>
-  </div>
-</div>
-
 <main>
-  <section class="tier" style="--tc: var(--yellow)">
-    <div class="tier-name">The Weekly Split<small>where your time goes</small></div>
-    <div class="box">
-      <div class="bar" id="bar"></div>
-      <div class="grid" id="blocks"></div>
-    </div>
-  </section>
+  <h2 class="section-title">Your Daily Routine</h2>
+  <p class="section-sub">One hour, always in this order. Click any mechanic below for my videos, training pack codes and workshop maps.</p>
 
   <section class="tier" style="--tc: var(--blue)">
-    <div class="tier-name">Session Order<small>always in this order</small></div>
+    <div class="tier-name">Session Order<small>60 minutes a day</small></div>
     <div class="box">
+      <div class="timeline" id="timeline"></div>
       <ol class="steps" id="steps"></ol>
       <p class="note">Order matters. If you don't get to pop resets, that's fine. If all you did was pop resets and you're missing saves and losing kickoffs, that's not.</p>
     </div>
   </section>
 
-  <section class="tier" style="--tc: var(--green)">
-    <div class="tier-name">Prioritize<small>build these first</small></div>
-    <div class="box"><div class="grid" id="pri"></div></div>
-  </section>
-
-  <section class="tier" style="--tc: var(--red)">
-    <div class="tier-name">Deprioritize<small>fun, but not the focus</small></div>
-    <div class="box"><div class="grid" id="depri"></div></div>
-  </section>
-
-  <section class="tier" style="--tc: var(--orange)">
-    <div class="tier-name">Track Your Week<small>saved in this browser</small></div>
-    <div class="box">
-      <div class="grid" id="week"></div>
-      <button class="reset" id="reset">Reset week</button>
-    </div>
-  </section>
+  <div id="blocks"></div>
 
   <section class="tier">
-    <div class="tier-name">The Rules<small>how to make it stick</small></div>
+    <div class="tier-name">Best Practices While You Train</div>
     <div class="box">
+      <p class="intro">When you train it's important to build good habits. Here are my best practices I follow while I'm training, regardless of what I'm focusing on.</p>
       <div class="grid">
         <div class="card"><h3>Appropriate challenge</h3><span class="chip">Pick your packs</span>
           <p>A pack should be hard enough that you can't autopilot it, but not so hard you hit it once in a hundred tries. Match packs to your rank.</p></div>
@@ -236,124 +206,207 @@
   <div class="ctas">
     <a class="cta discord" href="https://discord.gg/gcb-free-729975157011251241" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.7 19.7 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4-2 1 1.3 2a19.6 19.6 0 0 0 6-3c.5-5.1-.8-9.5-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
-      <span><b>Join the Rocket League Academy Discord</b><small>Free · training packs &amp; workshop maps</small></span>
+      <span><b>Join 110K+ Players in the Rocket League Academy Discord</b></span>
     </a>
   </div>
 </section>
 
 <footer>Example routine at Grand Champ 3 aiming for SSL. Tailor the packs to your own rank and skill level.</footer>
 
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <button class="close" id="close" aria-label="Close">✕</button>
+    <h2 id="mTitle"></h2>
+    <div class="meta"><span class="stars" id="mStars"></span><span class="chip" id="mChip"></span></div>
+    <p class="desc" id="mDesc"></p>
+    <h4>Our Videos</h4><div class="list" id="mVideos"></div>
+    <h4>Training Packs</h4><div class="list" id="mPacks"></div>
+    <h4>Workshop Maps</h4><div class="list" id="mMaps"></div>
+  </div>
+</div>
+
 <script>
 const YOUTUBE_ID = "VkTp1yCHQ7I";
 
+/* ---------- Routine blocks (minutes per day) ---------- */
 const BLOCKS = [
-  { id: "speed", pct: 25, c: "#2f8fff", name: "Speed & Recoveries", diff: 3,
-    desc: "Free play and mostly workshop maps. Always the start of your session: this is your warm-up.",
-    items: ["Fast aerials", "Wave dashes", "Recoveries", "Air roll", "Speed flips"] },
-  { id: "touch", pct: 25, c: "#fff100", name: "First Touches & Shooting", diff: 4,
-    desc: "Controlled first touches and hard, accurate shots.",
-    items: ["Aerial catches", "Air roll control", "Wall stops", "Air roll shooting"] },
-  { id: "fund", pct: 20, c: "#2fd67b", name: "Fundamentals", diff: 2,
-    desc: "Even as an advanced player, a fifth of your time still goes here.",
-    items: ["Hitting the ball around for speed", "Reading the ball off the sidewall", "Quick dribbles", "45° / diagonal flicks"] },
-  { id: "adv", pct: 20, c: "#5865f2", name: "Advanced: Your Lane", diff: 4,
-    desc: "Pick one lane. For 2s and 3s, go aerial, and keep it game-realistic.",
-    items: ["Realistic air dribbles", "Cross-map air dribbles", "Ground air dribbles", "Midair catch → air dribble"] },
-  { id: "stretch", pct: 10, c: "#ff9b3d", name: "Stretch Mechanic", diff: 5,
-    desc: "One mechanic from your lane that's a real challenge for you and actually useful at your rank.",
-    items: ["Pop resets"] },
+  { id: "speed",   min: 5,  c: "#2f8fff", name: "Speed & Recoveries",       sub: "warm-up" },
+  { id: "touch",   min: 10, c: "#fff100", name: "First Touches & Shooting", sub: "control + finishing" },
+  { id: "fund",    min: 10, c: "#2fd67b", name: "Fundamentals",             sub: "even at GC" },
+  { id: "adv",     min: 10, c: "#5865f2", name: "Advanced: Your Lane",      sub: "game-realistic aerials" },
+  { id: "stretch", min: 10, c: "#ff9b3d", name: "Stretch Mechanic",         sub: "hard but useful" },
 ];
-const FUN = { id: "fun", pct: 5, c: "#6d7c92", name: "Just for Fun", diff: 5,
-  desc: "Only if there's time left. Fancy flicks and niche mechanics.",
-  items: ["Fancy flicks", "Musty variations", "Niche mechanics"] };
+const FUN    = { id: "fun",    min: 5,  c: "#6d7c92", name: "Just for Fun",       sub: "optional, if there's time" };
+const RANKED = { id: "ranked", min: 15, c: "#ff5a52", name: "Ranked With Intent", sub: "react, don't force" };
 
-const PRI = [
-  { name: "Speed", stars: 5, chip: "S tier", text: "Fast aerials, wave dashes, recoveries, air roll. Anything that makes your movement crisp and efficient. Most players are too slow, not too fast." },
-  { name: "Aerial Car Control", stars: 5, chip: "S tier", text: "Air roll left and right for full 3D movement. It's what gives you perfect first touches and air dribbles. It can't be too good." },
-  { name: "Simple, Effective Flicks", stars: 3, chip: "High value", text: "The 45° flick or a diagonal speed flip flick scores way more goals than a 360 ground dribble for 90% of players." },
-  { name: "Single Resets", stars: 4, chip: "Competitive", text: "One reset off an air dribble to score, or a pop over one defender and bump the other. That's 90% of what you need." },
-  { name: "Realistic Air Dribbles", stars: 4, chip: "2027 meta", text: "Cross-map setups, setups from deep in your half, catches midair or off a bounce. This is how chances show up in ranked." },
-  { name: "Aerial Dominance", stars: 4, chip: "2v2 · 3v3", text: "Pros tend to be aerial dominant: aerials, backboard reads, air dribbles. 2s and 3s are played in the air." },
+/* ---------- Mechanics ----------
+   Fill in each mechanic's modal here:
+   videos: [{ title: "…", url: "https://www.youtube.com/watch?v=…" }]
+   packs:  [{ name: "…", code: "XXXX-XXXX-XXXX-XXXX" }]   (leave code out for e.g. "Freeplay")
+   maps:   [{ name: "…", url: "https://…" }]                (url optional)
+*/
+const MECHANICS = [
+  { id: "fast-aerials", block: "speed", name: "Fast Aerials", stars: 3,
+    desc: "Getting to the ball first. The one thing you see in every high-level player.", videos: [], packs: [], maps: [] },
+  { id: "wave-dashes", block: "speed", name: "Wave Dashes", stars: 2,
+    desc: "Land and keep your speed instead of losing it. Crisp movement after every jump.", videos: [], packs: [], maps: [] },
+  { id: "recoveries", block: "speed", name: "Recoveries", stars: 3,
+    desc: "Land on your wheels and get straight back into the play. Safe to spam every warm-up.", videos: [], packs: [], maps: [] },
+  { id: "speed-flips", block: "speed", name: "Speed Flips", stars: 3,
+    desc: "Win kickoffs and loose balls. Worth more than any flashy mechanic you can't use on a kickoff.", videos: [], packs: [], maps: [] },
+
+  { id: "aerial-catches", block: "touch", name: "Aerial Catches", stars: 4,
+    desc: "Kill the ball's speed on your first touch so you keep possession in the air.", videos: [], packs: [], maps: [] },
+  { id: "air-roll-control", block: "touch", name: "Air Roll Control", stars: 4,
+    desc: "Air roll left and right for full 3D movement. Your aerial car control can't be too good.", videos: [], packs: [], maps: [] },
+  { id: "wall-stops", block: "touch", name: "Wall Stops", stars: 3,
+    desc: "Park the ball on the wall instead of blindly slamming it downfield.", videos: [], packs: [], maps: [] },
+  { id: "air-roll-shooting", block: "touch", name: "Air Roll Shooting", stars: 4,
+    desc: "Use air roll to aim and add power so shots go exactly where you want them.", videos: [], packs: [], maps: [] },
+
+  { id: "freeplay-speed", block: "fund", name: "Free Play Speed Touches", stars: 2,
+    desc: "Hitting the ball around free play at full speed. The touch everything else is built on.", videos: [], packs: [], maps: [] },
+  { id: "sidewall-reads", block: "fund", name: "Sidewall Reads", stars: 2,
+    desc: "Read where the ball comes off the sidewall and get there before anyone else.", videos: [], packs: [], maps: [] },
+  { id: "quick-dribbles", block: "fund", name: "Quick Dribbles", stars: 2,
+    desc: "Short, fast carries into a flick or a pass. Not five seconds of 360 dribbling.", videos: [], packs: [], maps: [] },
+  { id: "simple-flicks", block: "fund", name: "45° & Diagonal Flicks", stars: 3,
+    desc: "The 45° and diagonal speed flip flick score way more goals than fancy flicks.", videos: [], packs: [], maps: [] },
+
+  { id: "realistic-air-dribbles", block: "adv", name: "Realistic Air Dribbles", stars: 4,
+    desc: "Setups that actually show up in ranked, not cookie-cutter wall setups at the opponent's net.", videos: [], packs: [], maps: [] },
+  { id: "cross-map-air-dribbles", block: "adv", name: "Cross-Map Air Dribbles", stars: 5,
+    desc: "Long carries from deep in your half. Where I think 2027 pro play is heading.", videos: [], packs: [], maps: [] },
+  { id: "ground-air-dribbles", block: "adv", name: "Ground Air Dribbles", stars: 4,
+    desc: "Pop the ball off the ground into a full carry, no wall needed.", videos: [], packs: [], maps: [] },
+  { id: "midair-catch", block: "adv", name: "Midair Catch → Air Dribble", stars: 5,
+    desc: "Catch the ball midair or off a bounce from deep in your zone and carry it up the field.", videos: [], packs: [], maps: [] },
+
+  { id: "pop-resets", block: "stretch", name: "Pop Resets", stars: 5,
+    desc: "The most popular reset for both freestyle and ranked. A real challenge for me, and useful at GC3.", videos: [], packs: [], maps: [] },
+
+  { id: "fancy-flicks", block: "fun", name: "Fancy Flicks", stars: 3,
+    desc: "Fun to hit, rarely what wins a 2s or 3s game. Only if you have time left.", videos: [], packs: [], maps: [] },
+  { id: "musty-variations", block: "fun", name: "Musty Variations", stars: 4,
+    desc: "What I was messing around with last week. Mostly for fun.", videos: [], packs: [], maps: [] },
+  { id: "niche-mechanics", block: "fun", name: "Niche Mechanics", stars: 3,
+    desc: "Anything you just want to try. Keep it to the last few minutes.", videos: [], packs: [], maps: [] },
 ];
-const DEPRI = [
-  { name: "360 Ground Dribbling", stars: 2, chip: "Freestyle", text: "Five seconds of spinning with the ball while nobody challenges you just doesn't happen in high-level 2s or 3s." },
-  { name: "Breezi & Musty Flicks", stars: 2, chip: "1v1 feature", text: "Cool, and yes they can be hit, but mostly a 1v1 and freestyler thing. There are better ways to spend your time." },
-  { name: "Multi Resets, Stalls, Heli Resets", stars: 1, chip: "Freestyle", text: "Triple and quad resets are a freestyler look. You don't need them to reach the top of ranked." },
-  { name: "Air Dribbles at the Opponent's Net", stars: 2, chip: "Easily blocked", text: "One jump from a defender shuts them down, and drilling them trains you to force plays you shouldn't." },
-  { name: "Unlimited Boost Freestyle", stars: 1, chip: "Not realistic", text: "You never get those conditions in a match." },
-  { name: "Cookie-Cutter Wall-to-Air-Dribble", stars: 2, chip: "Move on", text: "If you can already do it, switch to realistic, cross-map and midair setups." },
-];
 
-const ORDER = ["speed", "touch", "fund", "adv", "stretch"];
-const STORE = "rl-routine-en-v1";
-
-let state = JSON.parse(localStorage.getItem(STORE) || "null") || { days: 3, mins: 90, done: {} };
-const save = () => localStorage.setItem(STORE, JSON.stringify(state));
-const round5 = m => Math.max(5, Math.round(m / 5) * 5);
-const byId = id => BLOCKS.find(b => b.id === id);
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 const stars = n => "★".repeat(n) + `<i>${"★".repeat(5 - n)}</i>`;
-const hm = m => (m >= 60 ? `${Math.floor(m / 60)}h ` : "") + (m % 60 ? `${m % 60}m` : "");
+const ytId = url => (String(url).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/) || [])[1] || (/^[\w-]{11}$/.test(url) ? url : "");
+const fmt = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
+const allBlocks = [...BLOCKS, FUN];
+const blockOf = id => allBlocks.find(b => b.id === id);
 
-function render() {
-  const { days, mins } = state;
-  document.getElementById("days").value = days;
-  document.getElementById("mins").value = mins;
-  const weekMin = days * mins;
-  document.getElementById("weekTotal").innerHTML = `<b>${hm(weekMin)}</b> of training per week, then ranked`;
-
-  document.getElementById("bar").innerHTML =
-    BLOCKS.map(b => `<div style="width:${b.pct}%;background:${b.c}" title="${b.name} ${b.pct}%"></div>`).join("");
-
-  document.getElementById("blocks").innerHTML = [...BLOCKS, FUN].map(b => {
-    const fun = b.id === "fun";
-    const per = fun ? `0–${round5(mins * b.pct / 100)}` : round5(mins * b.pct / 100);
-    const week = fun ? "if there's time" : `${round5(weekMin * b.pct / 100)} min / week`;
-    return `<div class="card" style="--c:${b.c}">
-      <div class="split-head"><h3>${b.name}</h3><div class="big">${fun ? "0–5" : b.pct}%</div></div>
-      <div class="row">Difficulty <span class="stars">${stars(b.diff)}</span></div>
-      <p>${b.desc}</p>
-      <ul class="drills">${b.items.map(i => `<li>${i}</li>`).join("")}</ul>
-      <div class="foot"><div>${per} min / session <span>${week}</span></div></div>
-    </div>`;
-  }).join("");
-
+/* ---------- Daily routine ---------- */
+(function renderRoutine() {
+  const rows = [...BLOCKS, RANKED];
+  const total = rows.reduce((a, b) => a + b.min, 0);
+  $("timeline").innerHTML = rows.map(b => `<div style="flex:${b.min};background:${b.c}" title="${b.name}: ${b.min} min"></div>`).join("");
   let t = 0;
-  const fmt = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
-  const steps = ORDER.map(id => {
-    const b = byId(id), d = round5(mins * b.pct / 100);
-    const row = `<li style="--c:${b.c}"><div><b>${b.name}</b><small>${b.items.slice(0, 3).join(" · ")}</small></div><span class="t">${fmt(t)}–${fmt(t + d)}</span></li>`;
-    t += d; return row;
+  const li = rows.map(b => {
+    const mechs = MECHANICS.filter(m => m.block === b.id).map(m => m.name);
+    const sub = b.id === "ranked" ? "If you're feeling good. Stay focused, react to what you see, don't force what you trained." : mechs.join(" · ");
+    const name = b.id === "ranked" ? b.name : `<a href="#block-${b.id}">${b.name}</a>`;
+    const row = `<li style="--c:${b.c}"><div>${name}<small>${sub}</small></div><div class="t"><b>${b.min} min</b><span>${fmt(t)}–${fmt(t + b.min)}</span></div></li>`;
+    t += b.min; return row;
   });
-  steps.push(`<li style="--c:#6d7c92"><div><b>Just for Fun</b><small>Optional, only if there's time left</small></div><span class="t">+0–${round5(mins * .05)} min</span></li>`);
-  steps.push(`<li style="--c:#ff5a52"><div><b>Ranked With Intent</b><small>If you're feeling good. Stay focused, react to what you see, don't force the mechanics you trained.</small></div><span class="t">after</span></li>`);
-  document.getElementById("steps").innerHTML = steps.join("");
+  li.splice(BLOCKS.length, 0, `<li style="--c:${FUN.c}"><div><a href="#block-fun">${FUN.name}</a><small>Optional. Take it out of your ranked time if you want it.</small></div><div class="t"><b>0–${FUN.min} min</b><span>optional</span></div></li>`);
+  $("steps").innerHTML = li.join("");
+  console.assert(total === 60, "Daily routine should add up to 60 minutes");
+})();
 
-  const tasks = [...ORDER.map(byId), { id: "ranked", name: "Ranked With Intent" }];
-  document.getElementById("week").innerHTML = Array.from({ length: days }, (_, di) => {
-    const n = tasks.filter(tk => state.done[`${di}-${tk.id}`]).length;
-    return `<div class="card day"><h3>Day ${di + 1}${n === tasks.length ? '<span class="done">DONE</span>' : ""}</h3>
-      <div class="row">Progress <span class="stars">${n} / ${tasks.length}</span></div>
-      ${tasks.map(tk => `<label><input type="checkbox" data-k="${di}-${tk.id}" ${state.done[`${di}-${tk.id}`] ? "checked" : ""}><span>${tk.name}</span></label>`).join("")}
-    </div>`;
-  }).join("");
+/* ---------- Mechanic tiles ---------- */
+$("blocks").innerHTML = allBlocks.map(b => `
+  <section class="tier" id="block-${b.id}" style="--tc:${b.c}">
+    <div class="tier-name">${b.name}<small>${b.id === "fun" ? "0–5" : b.min} min · ${b.sub}</small></div>
+    <div class="box"><div class="grid">
+      ${MECHANICS.filter(m => m.block === b.id).map(m => `
+        <button class="card" data-id="${m.id}">
+          <h3>${esc(m.name)}</h3>
+          <div class="row">Difficulty <span class="stars">${stars(m.stars)}</span></div>
+          <span class="chip">${b.name}</span>
+          <p>${esc(m.desc)}</p>
+          <div class="more"><span>More details →</span></div>
+        </button>`).join("")}
+    </div></div>
+  </section>`).join("");
+
+/* ---------- Modal ---------- */
+const overlay = $("overlay");
+let lastFocus = null;
+
+function openMechanic(id) {
+  const m = MECHANICS.find(x => x.id === id); if (!m) return;
+  $("mTitle").textContent = m.name;
+  $("mStars").innerHTML = stars(m.stars);
+  $("mChip").textContent = blockOf(m.block).name;
+  $("mDesc").textContent = m.desc;
+
+  $("mVideos").innerHTML = m.videos.length ? m.videos.map(v => `
+    <div class="item video-item" data-yt="${esc(ytId(v.url))}">
+      <button class="head">${esc(v.title)}</button>
+      <div class="embed"><div></div></div>
+    </div>`).join("") : `<div class="empty">No videos linked yet.</div>`;
+
+  $("mPacks").innerHTML = m.packs.length ? m.packs.map(p => `
+    <div class="item pack"><div class="head">
+      <span class="name">${esc(p.name)}</span>
+      ${p.code ? `<span class="code">${esc(p.code)}</span><button class="copy" data-code="${esc(p.code)}">Copy</button>` : ""}
+    </div></div>`).join("") : `<div class="empty">No training packs linked yet.</div>`;
+
+  $("mMaps").innerHTML = m.maps.length ? m.maps.map(w => w.url
+    ? `<div class="item"><a class="head" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.name)}<span>↗</span></a></div>`
+    : `<div class="item"><div class="head">${esc(w.name)}</div></div>`).join("") : `<div class="empty">No workshop maps linked yet.</div>`;
+
+  lastFocus = document.activeElement;
+  overlay.classList.add("open");
+  document.body.classList.add("locked");
+  history.replaceState(null, "", "#" + m.id);
+  $("close").focus();
 }
 
-const card = (x, label) => `<div class="card"><h3>${x.name}</h3>
-  <div class="row">${label} <span class="stars">${stars(x.stars)}</span></div>
-  <span class="chip">${x.chip}</span><p>${x.text}</p></div>`;
-document.getElementById("pri").innerHTML = PRI.map(x => card(x, "Priority")).join("");
-document.getElementById("depri").innerHTML = DEPRI.map(x => card(x, "Priority")).join("");
+function closeModal() {
+  if (!overlay.classList.contains("open")) return;
+  overlay.classList.remove("open");
+  document.body.classList.remove("locked");
+  overlay.querySelectorAll("iframe").forEach(f => f.remove());
+  history.replaceState(null, "", location.pathname + location.search);
+  if (lastFocus) lastFocus.focus();
+}
 
-document.getElementById("days").addEventListener("change", e => { state.days = +e.target.value; save(); render(); });
-document.getElementById("mins").addEventListener("change", e => { state.mins = +e.target.value; save(); render(); });
-document.getElementById("week").addEventListener("change", e => {
-  const k = e.target.dataset.k; if (!k) return;
-  if (e.target.checked) state.done[k] = true; else delete state.done[k];
-  save(); render();
+$("blocks").addEventListener("click", e => { const c = e.target.closest("button.card"); if (c) openMechanic(c.dataset.id); });
+$("close").addEventListener("click", closeModal);
+overlay.addEventListener("click", e => { if (e.target === overlay) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+overlay.addEventListener("click", e => {
+  const head = e.target.closest(".video-item > button.head");
+  if (head) {
+    const item = head.parentElement, box = item.querySelector(".embed div");
+    item.classList.toggle("open");
+    if (item.classList.contains("open") && !box.firstChild && item.dataset.yt)
+      box.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.dataset.yt}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    if (!item.classList.contains("open")) box.innerHTML = "";
+    return;
+  }
+  const btn = e.target.closest(".copy");
+  if (btn) {
+    const done = () => { btn.textContent = "Copied!"; btn.classList.add("ok"); setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("ok"); }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.code).then(done, done);
+    else { const ta = document.createElement("textarea"); ta.value = btn.dataset.code; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); }
+  }
 });
-document.getElementById("reset").addEventListener("click", () => { state.done = {}; save(); render(); });
 
-const video = document.getElementById("video");
+// Open a mechanic straight from a shared link, e.g. …/#pop-resets
+if (location.hash) openMechanic(location.hash.slice(1));
+
+/* ---------- Hero video ---------- */
+const video = $("video");
 if (YOUTUBE_ID) {
   const thumb = q => `https://i.ytimg.com/vi/${YOUTUBE_ID}/${q}.jpg`;
   const setBg = url => video.style.background = `center / cover no-repeat url(${url}), #0a1424`;
@@ -362,14 +415,11 @@ if (YOUTUBE_ID) {
   img.onload = () => setBg(img.naturalWidth > 120 ? img.src : thumb("hqdefault"));
   img.onerror = () => setBg(thumb("hqdefault"));
   img.src = thumb("maxresdefault");
-  video.querySelector(".cap").remove();
 }
 video.querySelector(".ph").addEventListener("click", () => {
   if (!YOUTUBE_ID) return;
   video.innerHTML = `<iframe src="https://www.youtube.com/embed/${YOUTUBE_ID}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
 });
-
-render();
 </script>
 </body>
 </html>
