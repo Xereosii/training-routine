@@ -118,6 +118,11 @@
   .copy.ok { background: var(--green); color: #04121f; }
   a.head { text-decoration: none; justify-content: space-between; }
   a.head:hover { color: var(--chip-text); }
+  .go { flex: none; font-size: 16px; font-weight: 800; color: var(--chip-text); }
+  .author { font-weight: 500; color: var(--dim); }
+  .pnote { padding: 0 20px 14px; margin-top: -6px; font-size: 15px; font-style: italic; color: var(--dim); }
+  .tutorial { display: block; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line2); font-size: 15px; font-weight: 600; color: var(--dim); text-decoration: none; }
+  .tutorial:hover { color: var(--chip-text); }
   .empty { border: 1px dashed var(--line2); border-radius: 14px; padding: 18px 20px; color: var(--muted); font-style: italic; font-size: 18px; background: #050b15; }
 
   /* Closing CTA */
@@ -257,52 +262,102 @@ const MECHANICS = [
     packs: [{ name: "Freeplay" }],
     maps: [] },
   { id: "recoveries", block: "speed", name: "Recoveries", stars: 3,
-    desc: "Land on your wheels and get straight back into the play. Safe to spam every warm-up.", videos: [], packs: [], maps: [] },
+    desc: "Land on your wheels and get straight back into the play. Safe to spam every warm-up.",
+    videos: [{title: "11 Recovery Mechanics", url: "https://youtu.be/VLm8_tO6STw?si=Rwvgf3ghdcGOhYLI"}, {title: "Flip Cancels Clip (7:51)", url: "https://youtu.be/VLm8_tO6STw?si=lAPj8r4UOGNTruF-&t=471"}],
+    packs: [{name: "Air Roll Shots", code: "84D2-072D-80CF-7D0D"}, {name: "Freeplay"}],
+    maps: [{name: "Hornet's Nest", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=1827631206&searchtext=hornet"}, {name: "Dacia Spring Electric", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=2789353463&searchtext=dacia"}] },
   { id: "speed-flips", block: "speed", name: "Speed Flips", stars: 3,
-    desc: "Win kickoffs and loose balls. Worth more than any flashy mechanic you can't use on a kickoff.", videos: [], packs: [], maps: [] },
+    desc: "Win kickoffs and loose balls. Worth more than any flashy mechanic you can't use on a kickoff.",
+    videos: [{title: "Popular Speedflip Tutorial", url: "https://youtu.be/adTqmQlMRV0?si=hX8dBO4GlEduDAbe"}, {title: "Controller Tutorial", url: "https://youtu.be/T2VN098e5-U?si=78T10PMzjuTVsB0t"}, {title: "KBM Tutorial", url: "https://youtu.be/AFOggihtHYQ?si=S6Q5eHxy4q6hA3j2"}],
+    packs: [{name: "Musty Speedflip Kickoff Test", code: "A503-264C-A7EB-D282"}],
+    maps: [] },
 
   { id: "aerial-catches", block: "touch", name: "Aerial Catches", stars: 4,
     desc: "Kill the ball's speed on your first touch so you keep possession in the air.", videos: [], packs: [], maps: [] },
   { id: "air-roll-control", block: "touch", name: "Air Roll Control", stars: 4,
-    desc: "Air roll left and right for full 3D movement. Your aerial car control can't be too good.", videos: [], packs: [], maps: [] },
+    desc: "Air roll left and right for full 3D movement. Your aerial car control can't be too good.",
+    videos: [{title: "In-Depth 1-Hour Guide", url: "https://youtu.be/gfgJBIcg4rg?si=RuEuPmdDy_stkOWF"}, {title: "8-Part Air Roll Moves Playlist", url: "https://www.youtube.com/watch?v=98ZYJB7iScE&list=PLLAQpvpOeHFus0ixWUEv5cPfDi0SuEIDc"}],
+    packs: [{name: "Freeplay", note: "No training pack needed — just drill it in freeplay."}, {name: "Air Roll Details Spreadsheet", url: "https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vSYJYUHKbtl-BAYQ82z_0Iwd_nMyw0WYzqNsHq35KtSberxjaswCaNLGmzmxASDzDJLxsbFs_cRJNwH/pubhtml"}, {name: "Kevpert Aerial Car Control", code: "A3E1-92C2-8757-4195"}],
+    maps: [{name: "Speed Jump Boost", author: "DMC", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=1421195368"}, {name: "Lethamyr's Neon Heights Rings (Hard Mode)", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=2468375059"}, {name: "Speed Jump: Rings 3", author: "DMC", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=1671658424&searchtext=speed+jump"}, {name: "Lethamyr's Giant Rings", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=2104185189&searchtext=rings"}, {name: "Plumato's Rings", author: "JRsuhi", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=2970099695&searchtext=rings"}] },
   { id: "wall-stops", block: "touch", name: "Wall Stops", stars: 3,
-    desc: "Park the ball on the wall instead of blindly slamming it downfield.", videos: [], packs: [], maps: [] },
+    desc: "Park the ball on the wall instead of blindly slamming it downfield.",
+    videos: [{title: "Wall Stops", url: "https://youtu.be/tx2b3eBLqas?si=fMR2cBPsuhm7mZIU&t=2096"}, {title: "Glue Touches Explained by Pro", url: "https://youtu.be/rbqp6yo94cc?si=P2fhFqYyj9x2WGff"}],
+    packs: [{name: "Wall Stops", code: "5FEA-4927-9052-664F"}, {name: "Super Glue", code: "633B-8061-51D0-2424"}],
+    maps: [] },
   { id: "air-roll-shooting", block: "touch", name: "Air Roll Shooting", stars: 4,
-    desc: "Use air roll to aim and add power so shots go exactly where you want them.", videos: [], packs: [], maps: [] },
+    desc: "Use air roll to aim and add power so shots go exactly where you want them.",
+    videos: [{title: "25-Minute Raw Tutorial", url: "https://youtu.be/xp6ybiE1o0g?si=3MxB_4F2XWyUti18"}, {title: "3-Minute Tutorial", url: "https://youtu.be/Q6uVIkBYIsY?si=EQdVdyUvJ_1i7T-4"}],
+    packs: [{name: "Air Roll Shots", code: "84D2-072D-80CF-7D0D"}, {name: "One-Time Finishing", code: "BDF5-4177-809E-456A"}],
+    maps: [{name: "Aim Training", author: "CoCo", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=1906378036"}, {name: "Louie's Shooting Challenge", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=3204252388"}] },
 
   { id: "freeplay-speed", block: "fund", name: "Free Play Speed Touches", stars: 2,
     desc: "Hitting the ball around free play at full speed. The touch everything else is built on.", videos: [], packs: [], maps: [] },
   { id: "sidewall-reads", block: "fund", name: "Sidewall Reads", stars: 2,
     desc: "Read where the ball comes off the sidewall and get there before anyone else.", videos: [], packs: [], maps: [] },
   { id: "quick-dribbles", block: "fund", name: "Quick Dribbles", stars: 2,
-    desc: "Short, fast carries into a flick or a pass. Not five seconds of 360 dribbling.", videos: [], packs: [], maps: [] },
+    desc: "Short, fast carries into a flick or a pass. Not five seconds of 360 dribbling.",
+    videos: [{title: "5 Levels to Master Dribbling", url: "https://youtu.be/ko-QwAwhv18?si=pA_BtvApWbXbTDHu"}],
+    packs: [{name: "Dribble Training", code: "04C1-42C8-6E5D-6F75"}, {name: "Kevpert Catches Ground 1 F7", code: "8FA1-DC94-C18D-D82B", note: "Some shots are easier and some are too advanced for basic dribbling."}],
+    maps: [{name: "Noob Dribble", author: "dmc", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=1843822064"}] },
   { id: "simple-flicks", block: "fund", name: "45° & Diagonal Flicks", stars: 3,
-    desc: "The 45° and diagonal speed flip flick score way more goals than fancy flicks.", videos: [], packs: [], maps: [] },
+    desc: "The 45° and diagonal speed flip flick score way more goals than fancy flicks.",
+    videos: [{title: "Intermediate Flicks Explained (40 Mechanics to Skyrocket Your Rank)", url: "https://youtu.be/tx2b3eBLqas?si=SvLN-KRWVp3nqaZ4&t=3747"}],
+    packs: [{name: "Kevpert Catches Ground 1 F7", code: "8FA1-DC94-C18D-D82B"}, {name: "Freeplay"}],
+    maps: [] },
 
   { id: "realistic-air-dribbles", block: "adv", name: "Realistic Air Dribbles", stars: 4,
-    desc: "Setups that actually show up in ranked, not cookie-cutter wall setups at the opponent's net.", videos: [], packs: [], maps: [] },
+    desc: "Setups that actually show up in ranked, not cookie-cutter wall setups at the opponent's net.",
+    videos: [{title: "Full Air Dribble Guide (1:40:00)", url: "https://www.youtube.com/watch?v=ItE7xQpkfMA"}, {title: "Quick 5-Minute Tutorial", url: "https://www.youtube.com/watch?v=PJ0KF42Vo50"}],
+    packs: [{name: "Wall To Air Dribble", code: "5A65-4073-F310-5495"}, {name: "JAKERL: Airswall Dribbles", code: "9D87-258C-3C05-6FA9"}, {name: "Realistic Air Dribbles", code: "D74D-FB19-06F3-CC67"}, {name: "1 Bounce Air Dribble", code: "5D07-D0AA-964D-41D9"}, {name: "Air Dribble Details Spreadsheet", url: "https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vSviaLGX-yKkBX8OAqHnPngr4R-Cjj5KIGZ0EEpNFqk7lmB15GluJ04olTyv7X1O9w9T7eon4ucaFgv/pubhtml"}],
+    maps: [{name: "Air Dribble Melee Single Player", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=2503669574&searchtext=air+dribble+melee"}, {name: "Air Dribble Hoops", url: "https://steamcommunity.com/sharedfiles/filedetails/?id=2100268170&searchtext=dribbling"}] },
   { id: "cross-map-air-dribbles", block: "adv", name: "Cross-Map Air Dribbles", stars: 5,
-    desc: "Long carries from deep in your half. Where I think 2027 pro play is heading.", videos: [], packs: [], maps: [] },
+    desc: "Long carries from deep in your half. Where I think 2027 pro play is heading.",
+    videos: [{title: "Cross-Map Air Dribble Guide", url: "https://youtu.be/GbjrT9hPy1s?si=FO2rAa0f3eO8NxrE"}, {title: "Cross-Map Air Dribble Breakdown", url: "https://youtu.be/pOR9uOSpX0w?si=yXZMFcwqmJdLY37z"}, {title: "Explained by a Pro", url: "https://youtu.be/zOxOpBB_bqw?si=QHVdn5nQpzlh8QUI"}],
+    packs: [{name: "Cross Map Air (Croozen)", code: "826C-F6CD-DC38-41BA"}, {name: "The Dribble Gym", code: "30C0-1074-CE9F-75D5"}, {name: "Freeplay"}],
+    maps: [] },
   { id: "ground-air-dribbles", block: "adv", name: "Ground Air Dribbles", stars: 4,
     desc: "Pop the ball off the ground into a full carry, no wall needed.", videos: [], packs: [], maps: [] },
   { id: "midair-catch", block: "adv", name: "Midair Catch → Air Dribble", stars: 5,
-    desc: "Catch the ball midair or off a bounce from deep in your zone and carry it up the field.", videos: [], packs: [], maps: [] },
+    desc: "Catch the ball midair or off a bounce from deep in your zone and carry it up the field.",
+    videos: [{title: "All Setups", url: "https://youtu.be/3miaW-kwQQg?si=PXyA--W5UtjbgvKZ"}, {title: "Explained by a Pro", url: "https://youtu.be/J-b7k_V3MrU?si=GvfycyMr8EMv6Y6j"}],
+    packs: [{name: "Realistic Air Dribbles", code: "D74D-FB19-06F3-CC67"}, {name: "Freeplay"}],
+    maps: [] },
 
   { id: "pop-resets", block: "stretch", name: "Pop Resets", stars: 5,
-    desc: "The most popular reset for both freestyle and ranked. A real challenge for me, and useful at GC3.", videos: [], packs: [], maps: [] },
+    desc: "The most popular reset for both freestyle and ranked. A real challenge for me, and useful at GC3.",
+    videos: [{title: "Pop Resets", url: "https://youtu.be/XI8SkoYVs2g?si=KN-ag8NqZXYslA5V"}, {title: "Pop Resets Coaching VOD", url: "https://youtu.be/etAZwCu0TE0?si=oogpjXwHiAD7u__U"}],
+    packs: [{name: "Pop Reset", code: "69BB-46AD-757C-852B"}],
+    maps: [] },
 
   { id: "fancy-flicks", block: "fun", name: "Fancy Flicks", stars: 3,
     desc: "Fun to hit, rarely what wins a 2s or 3s game. Only if you have time left.", videos: [], packs: [], maps: [] },
   { id: "musty-variations", block: "fun", name: "Musty Variations", stars: 4,
-    desc: "What I was messing around with last week. Mostly for fun.", videos: [], packs: [], maps: [] },
+    desc: "What I was messing around with last week. Mostly for fun.",
+    videos: [{title: "Musty Flick", url: "https://youtu.be/tx2b3eBLqas?si=9FAE4rULnEc8sqqk&t=3840"}],
+    packs: [{name: "Freeplay"}],
+    maps: [] },
   { id: "niche-mechanics", block: "fun", name: "Niche Mechanics", stars: 3,
-    desc: "Anything you just want to try. Keep it to the last few minutes.", videos: [], packs: [], maps: [] },
+    desc: "Anything you just want to try. Keep it to the last few minutes.",
+    videos: [{title: "Wall Dash Tutorial", url: "https://youtu.be/-fYf-ymimYs?si=umCI7EgKofbHT03x"}, {title: "Mina Flip", url: "https://youtu.be/tx2b3eBLqas?si=BmNw52b2pUd2XTER&t=787"}, {title: "Zap Dash", url: "https://youtu.be/tx2b3eBLqas?si=9_chbKP1i-1w7CQh&t=546"}],
+    packs: [{name: "Freeplay"}],
+    maps: [] },
 ];
 
 /* ---------- Helpers ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 const stars = n => "★".repeat(n) + `<i>${"★".repeat(5 - n)}</i>`;
+// Builds a YouTube embed URL from any youtu.be / watch / shorts link, keeping ?t= and &list=
+function ytEmbed(url) {
+  const id = ytId(url); if (!id) return "";
+  const q = new URLSearchParams(String(url).split("?")[1] || "");
+  const t = q.get("t"), list = q.get("list");
+  const params = new URLSearchParams({ autoplay: 1 });
+  if (t) params.set("start", parseInt(t, 10));
+  if (list) params.set("list", list);
+  return `https://www.youtube.com/embed/${id}?${params}`;
+}
+const WORKSHOP_TUTORIAL = { name: "How to Play Workshop Maps (Epic Games & Steam)", url: "https://www.youtube.com/watch?v=cXaArBGatLI" };
 const ytId = url => (String(url).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/) || [])[1] || (/^[\w-]{11}$/.test(url) ? url : "");
 const fmt = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
 const allBlocks = [...BLOCKS, FUN];
@@ -354,20 +409,25 @@ function openMechanic(id) {
   $("mDesc").textContent = m.desc;
 
   $("mVideos").innerHTML = m.videos.length ? m.videos.map(v => `
-    <div class="item video-item" data-yt="${esc(ytId(v.url))}">
+    <div class="item video-item" data-embed="${esc(ytEmbed(v.url))}">
       <button class="head">${esc(v.title)}</button>
       <div class="embed"><div></div></div>
     </div>`).join("") : `<div class="empty">No videos linked yet.</div>`;
 
-  $("mPacks").innerHTML = m.packs.length ? m.packs.map(p => `
-    <div class="item pack"><div class="head">
+  const note = x => x.note ? `<div class="pnote">${esc(x.note)}</div>` : "";
+  $("mPacks").innerHTML = m.packs.length ? m.packs.map(p => p.url && !p.code
+    ? `<div class="item"><a class="head" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}<span class="go">Open →</span></a>${note(p)}</div>`
+    : `<div class="item pack"><div class="head">
       <span class="name">${esc(p.name)}</span>
       ${p.code ? `<span class="code">${esc(p.code)}</span><button class="copy" data-code="${esc(p.code)}">Copy</button>` : ""}
-    </div></div>`).join("") : `<div class="empty">No training packs linked yet.</div>`;
+    </div>${note(p)}</div>`).join("") : `<div class="empty">No training packs linked yet.</div>`;
 
+  const mapName = w => esc(w.name) + (w.author ? ` <span class="author">by ${esc(w.author)}</span>` : "");
   $("mMaps").innerHTML = m.maps.length ? m.maps.map(w => w.url
-    ? `<div class="item"><a class="head" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.name)}<span>↗</span></a></div>`
-    : `<div class="item"><div class="head">${esc(w.name)}</div></div>`).join("") : `<div class="empty">No workshop maps linked yet.</div>`;
+    ? `<div class="item"><a class="head" href="${esc(w.url)}" target="_blank" rel="noopener"><span>${mapName(w)}</span><span class="go">Open →</span></a></div>`
+    : `<div class="item"><div class="head">${mapName(w)}</div></div>`).join("")
+    + `<a class="tutorial" href="${WORKSHOP_TUTORIAL.url}" target="_blank" rel="noopener">ⓘ ${WORKSHOP_TUTORIAL.name}</a>`
+    : `<div class="empty">No workshop maps linked yet.</div>`;
 
   lastFocus = document.activeElement;
   overlay.classList.add("open");
@@ -395,8 +455,8 @@ overlay.addEventListener("click", e => {
   if (head) {
     const item = head.parentElement, box = item.querySelector(".embed div");
     item.classList.toggle("open");
-    if (item.classList.contains("open") && !box.firstChild && item.dataset.yt)
-      box.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.dataset.yt}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    if (item.classList.contains("open") && !box.firstChild && item.dataset.embed)
+      box.innerHTML = `<iframe src="${item.dataset.embed}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
     if (!item.classList.contains("open")) box.innerHTML = "";
     return;
   }
